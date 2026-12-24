@@ -4,7 +4,7 @@ function App() {
   return (
     <main>
       <h1>Accordatore</h1>
-      <p>Il progetto funziona. Il microfono arriva presto.</p>
+      <p>TUNEIQ accordatore personalizzato.</p>
     </main>
   )
 }
