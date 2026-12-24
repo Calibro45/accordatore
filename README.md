@@ -4,17 +4,18 @@ Accordatore cromatico per chitarra che gira nel browser, pensato per l'iPhone. L
 
 **Indirizzo:** https://calibro45.github.io/accordatore/
 
-**Stato:** in sviluppo. Per ora c'è la base del progetto; il rilevamento delle note non è ancora presente.
+**Stato:** in sviluppo. L'app apre il microfono e disegna l'onda del suono; il rilevamento delle note non è ancora presente.
 
 ## Tecnologie
 
 - **React** per l'interfaccia
+- **Web Audio API** per leggere il suono del microfono
 - **Vite** per lo sviluppo e la build
 - **Vitest** per i test
 - **oxlint** per il controllo del codice
 - **GitHub Actions** e **GitHub Pages** per controlli e pubblicazione automatici
 
-In arrivo: Web Audio API e `pitchy` per riconoscere le note, installazione come PWA e uso offline.
+In arrivo: `pitchy` per riconoscere le note, installazione come PWA e uso offline.
 
 ## Avvio
 
@@ -40,5 +41,8 @@ npm run dev     # apre il server di sviluppo su http://localhost:5173/accordator
 | `src/main.jsx` | Il punto di partenza di React |
 | `src/App.jsx` | Il componente principale |
 | `src/index.css` | Lo stile |
-| `src/*.test.js` | I test |
+| `src/audio/useMicrofono.js` | Apre e chiude il microfono |
+| `src/audio/erroriMicrofono.js` | I messaggi di errore del microfono |
+| `src/componenti/` | I pezzi dell'interfaccia, come il disegno dell'onda |
+| `src/**/*.test.js` | I test, accanto al file che controllano |
 | `.github/workflows/deploy.yml` | Controlli e pubblicazione automatica |
