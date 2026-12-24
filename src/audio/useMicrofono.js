@@ -1,8 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
+import { creaAnalyser } from './creaAnalyser.js'
 import { messaggioErrore } from './erroriMicrofono.js'
-
-// Quanti campioni audio tiene l'analyser: 4096 a 48000 Hz sono circa 85 millisecondi.
-const DIMENSIONE_FINESTRA = 4096
 
 // Il browser "migliora" la voce per le chiamate, ma così deforma il suono della chitarra.
 // Sono richieste, non ordini: il dispositivo può ignorarle.
@@ -80,8 +78,7 @@ export function useMicrofono() {
 
       // Il segnale va dal microfono all'analyser e si ferma lì. Non lo colleghiamo
       // alle casse (contesto.destination), altrimenti fischierebbe.
-      const nodo = sessione.contesto.createAnalyser()
-      nodo.fftSize = DIMENSIONE_FINESTRA
+      const nodo = creaAnalyser(sessione.contesto)
       // Teniamo un riferimento alla sorgente, così il browser non la elimina dalla memoria
       sessione.sorgente = sessione.contesto.createMediaStreamSource(flusso)
       sessione.sorgente.connect(nodo)

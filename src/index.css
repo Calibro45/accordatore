@@ -37,3 +37,23 @@ button {
   font-size: 0.85rem;
   color: #a7b0bd;
 }
+
+.lettura {
+  /* Cifre tutte della stessa larghezza: il testo non balla quando i numeri cambiano */
+  font-variant-numeric: tabular-nums;
+}
+
+.nota {
+  margin: 1.5rem 0 0;
+  font-size: 5rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.generatore {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  margin-top: 2rem;
+  border: 1px dashed #a7b0bd;
+}
