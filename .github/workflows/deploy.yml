@@ -1,0 +1,59 @@
+# Pubblicazione automatica: a ogni push su main GitHub controlla il codice,
+# crea la build e la mette online su GitHub Pages.
+name: Controlla e pubblica
+
+on:
+  push:
+    branches: [main]
+  # Permette di avviarlo anche a mano, dalla scheda "Actions" di GitHub
+  workflow_dispatch:
+
+# Di base il workflow può solo leggere il codice.
+# I permessi per pubblicare li riceve soltanto il job che ne ha bisogno.
+permissions:
+  contents: read
+
+# Una pubblicazione alla volta: due insieme potrebbero sovrapporsi
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  controlla:
+    runs-on: ubuntu-latest
+    steps:
+      # Scarica il codice del repository
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          # Conserva i pacchetti scaricati, così le esecuzioni successive sono più rapide
+          cache: npm
+
+      # "npm ci" installa le versioni esatte scritte in package-lock.json
+      - run: npm ci
+
+      # Se uno di questi passaggi fallisce, il workflow si ferma e non pubblica nulla
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+
+      # Mette da parte la cartella dist/ per il job successivo
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  pubblica:
+    # Parte solo se il job "controlla" è riuscito
+    needs: controlla
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write # per pubblicare su GitHub Pages
+      id-token: write # per dimostrare a Pages da quale workflow arriva la build
+    environment:
+      name: github-pages
+      url: ${{ steps.pubblicazione.outputs.page_url }}
+    steps:
+      - id: pubblicazione
+        uses: actions/deploy-pages@v5
