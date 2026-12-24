@@ -1,0 +1,9 @@
+import react from '@vitejs/plugin-react'
+import { defineConfig } from 'vite'
+
+// Configurazione di Vite, lo strumento che avvia il server di sviluppo e crea la build.
+// Anche Vitest legge questo file, quindi non serve una configurazione separata per i test.
+export default defineConfig({
+  // Il plugin insegna a Vite a capire il JSX e aggiorna la pagina quando salvi un file.
+  plugins: [react()],
+})
