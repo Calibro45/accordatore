@@ -12,8 +12,8 @@ const HZ_MASSIMI = 1000
 
 // Sotto questo volume è rumore di fondo. È un valore RMS, cioè la forza media del suono
 // nella finestra che stiamo guardando: 0 è il silenzio, 1 il massimo.
-// Valore iniziale, da regolare con le misure fatte sull'iPhone.
-export const VOLUME_MINIMO = 0.0005
+// Misurato su iPhone: il silenzio arriva a 0,00011, una corda che si spegne passa da 0,0003.
+export const VOLUME_MINIMO = 0.00015
 
 // Sullo schermo i cent sono numeri interi: spostamenti più piccoli non si vedrebbero
 const CENT_VISIBILI = 0.5

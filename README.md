@@ -4,7 +4,7 @@ Accordatore cromatico per chitarra che gira nel browser, pensato per l'iPhone. L
 
 **Indirizzo:** https://calibro45.github.io/accordatore/
 
-**Stato:** in sviluppo. Si sceglie l'accordatura e l'app dice se tendere o allentare la corda, e di quanto. Le letture sono stabilizzate; la soglia di volume è ancora da regolare.
+**Stato:** in sviluppo. Si sceglie l'accordatura e l'app dice se tendere o allentare la corda, e di quanto. Le letture sono stabilizzate.
 
 ## Tecnologie
 
