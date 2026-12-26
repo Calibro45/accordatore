@@ -66,7 +66,7 @@ function App() {
       {errore && <p role="alert">{errore}</p>}
       {analyser && <Lettura hz={hz} obiettivo={obiettivo} />}
       {analyser && <Onda analyser={analyser} />}
-      {diagnosi && <Diagnosi dati={diagnosi} />}
+      {diagnosi && <Diagnosi dati={diagnosi} analyser={analyser} />}
 
       {/* import.meta.env.DEV è vero solo con "npm run dev": online il pannello non c'è */}
       {import.meta.env.DEV && (

@@ -4,7 +4,7 @@ Accordatore cromatico per chitarra che gira nel browser, pensato per l'iPhone. L
 
 **Indirizzo:** https://calibro45.github.io/accordatore/
 
-**Stato:** in sviluppo. Si sceglie l'accordatura e l'app dice se tendere o allentare la corda, e di quanto. Le letture non sono ancora stabilizzate.
+**Stato:** in sviluppo. Si sceglie l'accordatura e l'app dice se tendere o allentare la corda, e di quanto. Le letture sono stabilizzate; la soglia di volume è ancora da regolare.
 
 ## Tecnologie
 
@@ -55,7 +55,9 @@ npm run dev     # apre il server di sviluppo su http://localhost:5173/accordator
 | `src/audio/useMicrofono.js` | Apre e chiude il microfono |
 | `src/audio/erroriMicrofono.js` | I messaggi di errore del microfono |
 | `src/audio/usePitch.js` | Ricava la frequenza dai campioni audio |
-| `src/audio/filtro.js` | Le soglie per scartare il rumore |
+| `src/audio/filtro.js` | Le soglie per scartare il rumore e i cambiamenti invisibili |
+| `src/audio/mediana.js` | Il valore centrale di un gruppo di letture |
+| `src/audio/stabilizzatore.js` | Rende ferma la lettura e la mantiene per un secondo |
 | `src/audio/useGeneratore.js` | Un suono di prova, solo per lo sviluppo |
 | `src/musica/note.js` | Le formule: da frequenza a nota e cent |
 | `src/musica/accordature.js` | L'elenco delle accordature |
