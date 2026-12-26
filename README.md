@@ -4,7 +4,7 @@ Accordatore cromatico per chitarra che gira nel browser, pensato per l'iPhone. L
 
 **Indirizzo:** https://calibro45.github.io/accordatore/
 
-**Stato:** in sviluppo. L'app riconosce la nota suonata e mostra di quanto è calante o crescente. Le letture non sono ancora stabilizzate.
+**Stato:** in sviluppo. Si sceglie l'accordatura e l'app dice se tendere o allentare la corda, e di quanto. Le letture non sono ancora stabilizzate.
 
 ## Tecnologie
 
@@ -16,7 +16,17 @@ Accordatore cromatico per chitarra che gira nel browser, pensato per l'iPhone. L
 - **oxlint** per il controllo del codice
 - **GitHub Actions** e **GitHub Pages** per controlli e pubblicazione automatici
 
-In arrivo: scelta dell'accordatura, installazione come PWA e uso offline.
+In arrivo: installazione come PWA e uso offline.
+
+## Come si usa
+
+1. Scegli l'accordatura e, se serve, la trasposizione (mezzo tono o un tono sotto). L'app le ricorda.
+2. Premi "Avvia" e suona una corda: in "Auto" l'app trova da sola quella più vicina.
+3. Se una corda è molto scordata, "Auto" può scambiarla per quella accanto: in quel caso tocca la corda che vuoi accordare.
+
+## Aggiungere un'accordatura
+
+Basta una riga in `src/musica/accordature.js`, con le note in numeri MIDI dalla 6ª corda (grave) alla 1ª (acuta). Poi si aggiunge una riga con i nomi delle note in `src/musica/accordature.test.js`.
 
 ## Avvio
 
@@ -48,6 +58,9 @@ npm run dev     # apre il server di sviluppo su http://localhost:5173/accordator
 | `src/audio/filtro.js` | Le soglie per scartare il rumore |
 | `src/audio/useGeneratore.js` | Un suono di prova, solo per lo sviluppo |
 | `src/musica/note.js` | Le formule: da frequenza a nota e cent |
+| `src/musica/accordature.js` | L'elenco delle accordature |
+| `src/musica/corde.js` | Trasposizione, corda più vicina, "tendi" o "allenta" |
+| `src/preferenze.js` | Salva e rilegge le scelte dell'utente |
 | `src/componenti/` | I pezzi dell'interfaccia, come il disegno dell'onda |
 | `src/**/*.test.js` | I test, accanto al file che controllano |
 | `.github/workflows/deploy.yml` | Controlli e pubblicazione automatica |

@@ -1,10 +1,16 @@
+import { useState } from 'react'
 import { useGeneratore } from './audio/useGeneratore.js'
 import { useMicrofono } from './audio/useMicrofono.js'
 import { usePitch } from './audio/usePitch.js'
+import Corde from './componenti/Corde.jsx'
 import Diagnosi from './componenti/Diagnosi.jsx'
 import Lettura from './componenti/Lettura.jsx'
 import Onda from './componenti/Onda.jsx'
 import PannelloGeneratore from './componenti/PannelloGeneratore.jsx'
+import SelettoreAccordatura from './componenti/SelettoreAccordatura.jsx'
+import { ACCORDATURE } from './musica/accordature.js'
+import { cordaPiuVicina, trasponi } from './musica/corde.js'
+import { leggiPreferenze, salvaPreferenze } from './preferenze.js'
 
 const TESTO_PULSANTE = {
   fermo: 'Avvia',
@@ -22,10 +28,30 @@ function App() {
   const analyser = analyserMicrofono ?? generatore.analyser
   const hz = usePitch(analyser)
 
+  // Passiamo la funzione senza chiamarla: React la esegue solo alla prima apertura
+  const [preferenze, setPreferenze] = useState(leggiPreferenze)
+  // Posizione della corda scelta a mano (0 è la 6ª). null = automatico, e non si salva.
+  const [cordaScelta, setCordaScelta] = useState(null)
+
+  function cambiaPreferenze(nuove) {
+    setPreferenze(nuove)
+    salvaPreferenze(nuove)
+  }
+
+  // Il resto si calcola da ciò che abbiamo già, quindi non serve altro stato
+  const accordatura = ACCORDATURE.find(({ id }) => id === preferenze.accordatura)
+  const note = trasponi(accordatura.note, preferenze.trasposizione)
+  // Vale la corda scelta a mano; se non c'è, quella più vicina al suono (se c'è un suono)
+  const cordaAttuale = cordaScelta ?? (hz === null ? null : cordaPiuVicina(hz, note))
+  const obiettivo = cordaAttuale === null ? null : note[cordaAttuale]
+
   return (
     <main>
       <h1>Accordatore</h1>
       <p>TUNEIQ accordatore personalizzato.</p>
+
+      <SelettoreAccordatura preferenze={preferenze} onCambia={cambiaPreferenze} />
+      <Corde note={note} scelta={cordaScelta} attuale={cordaAttuale} onScegli={setCordaScelta} />
 
       {/* "() => ferma()" e non "ferma": altrimenti riceverebbe l'evento del clic come messaggio */}
       <button
@@ -38,7 +64,7 @@ function App() {
 
       {stato === 'in attesa' && <p>Consenti l’uso del microfono per continuare.</p>}
       {errore && <p role="alert">{errore}</p>}
-      {analyser && <Lettura hz={hz} />}
+      {analyser && <Lettura hz={hz} obiettivo={obiettivo} />}
       {analyser && <Onda analyser={analyser} />}
       {diagnosi && <Diagnosi dati={diagnosi} />}
 

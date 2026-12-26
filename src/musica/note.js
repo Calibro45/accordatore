@@ -35,9 +35,3 @@ export function nomeNota(midi) {
   const ottava = Math.floor(midi / SEMITONI_PER_OTTAVA) - 1
   return nome + ottava
 }
-
-// Mette insieme le funzioni sopra: da una frequenza a ciò che serve mostrare.
-export function descriviNota(hz) {
-  const midi = notaVicina(hz)
-  return { nome: nomeNota(midi), scarto: cent(hz, frequenza(midi)) }
-}

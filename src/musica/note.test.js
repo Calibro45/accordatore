@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { cent, descriviNota, frequenza, nomeNota, notaVicina } from './note.js'
+import { cent, frequenza, nomeNota, notaVicina } from './note.js'
 
 // toBe chiede l'uguaglianza esatta. Con i numeri decimali si usa toBeCloseTo:
 // il secondo valore dice quante cifre dopo la virgola devono coincidere.
@@ -41,14 +41,5 @@ describe('nomeNota', () => {
     [69, 'A4'],
   ])('%i è %s', (midi, nome) => {
     expect(nomeNota(midi)).toBe(nome)
-  })
-})
-
-describe('descriviNota', () => {
-  it('restituisce nome e scarto', () => {
-    const nota = descriviNota(445)
-
-    expect(nota.nome).toBe('A4')
-    expect(nota.scarto).toBeCloseTo(19.6, 1)
   })
 })

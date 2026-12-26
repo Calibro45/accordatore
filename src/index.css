@@ -19,11 +19,63 @@ main {
   text-align: center;
 }
 
-button {
+button,
+select {
   /* Almeno 44px di altezza: è la misura comoda da toccare con un dito */
   min-height: 3rem;
   padding: 0 2rem;
   font: inherit;
+}
+
+select {
+  padding: 0 0.5rem;
+}
+
+.selettore {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.selettore label {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.corde {
+  display: grid;
+  /* Sei colonne uguali, una per corda */
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.5rem;
+  margin: 1.5rem 0;
+}
+
+.corde button {
+  padding: 0;
+  border: 2px solid #a7b0bd;
+  border-radius: 0.5rem;
+  background: none;
+  color: inherit;
+}
+
+.corde .auto {
+  grid-column: 1 / -1; /* occupa tutta la riga */
+}
+
+.corde small {
+  display: block;
+  color: #a7b0bd;
+}
+
+/* La corda che si sta accordando */
+.corde .attuale {
+  border-color: #5fd38d;
+}
+
+/* La scelta dell'utente: "Auto" oppure una corda */
+.corde [aria-pressed='true'] {
+  background: #2b4a3a;
 }
 
 .onda {
@@ -48,6 +100,11 @@ button {
   font-size: 5rem;
   font-weight: 700;
   line-height: 1;
+}
+
+.sentita {
+  font-size: 0.85rem;
+  color: #a7b0bd;
 }
 
 .generatore {
