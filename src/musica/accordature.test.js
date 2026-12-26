@@ -18,6 +18,7 @@ describe('ACCORDATURE', () => {
     ['openD', 'D2 A2 D3 F#3 A3 D4'],
     ['openE', 'E2 B2 E3 G#3 B3 E4'],
     ['openC', 'C2 G2 C3 G3 C4 E4'],
+    ['openA', 'E2 A2 E3 A3 C#4 E4'],
     ['dadgad', 'D2 A2 D3 G3 A3 D4'],
   ])('%s ha le corde %s', (id, nomi) => {
     expect(nomiCorde(id)).toBe(nomi)

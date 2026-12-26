@@ -12,6 +12,7 @@ export const ACCORDATURE = [
   { id: 'openD', nome: 'Open D', note: [38, 45, 50, 54, 57, 62] }, // D A D F# A D
   { id: 'openE', nome: 'Open E', note: [40, 47, 52, 56, 59, 64] }, // E B E G# B E
   { id: 'openC', nome: 'Open C', note: [36, 43, 48, 55, 60, 64] }, // C G C G C E
+  { id: 'openA', nome: 'Open A', note: [40, 45, 52, 57, 61, 64] }, // E A E A C# E
   { id: 'dadgad', nome: 'DADGAD', note: [38, 45, 50, 55, 57, 62] }, // D A D G A D
 ]
 
