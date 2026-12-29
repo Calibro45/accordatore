@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { cordaPiuVicina, indicazione, trasponi } from './corde.js'
+import { cordaPiuVicina, eIntonata, indicazione, trasponi } from './corde.js'
 import { frequenza, nomeNota } from './note.js'
 
 const STANDARD = [40, 45, 50, 55, 59, 64]
@@ -39,6 +39,15 @@ describe('cordaPiuVicina', () => {
     // È un limite noto: un LA sceso di tre semitoni è più vicino al MI.
     // In questo caso la corda va scelta a mano.
     expect(cordaPiuVicina(frequenza(42), STANDARD)).toBe(0)
+  })
+})
+
+describe('eIntonata', () => {
+  it('accetta fino a 3 cent, da entrambe le parti', () => {
+    expect(eIntonata(-3)).toBe(true)
+    expect(eIntonata(3)).toBe(true)
+    expect(eIntonata(-4)).toBe(false)
+    expect(eIntonata(4)).toBe(false)
   })
 })
 

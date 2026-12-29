@@ -1,0 +1,63 @@
+import { beforeEach, describe, expect, it } from 'vitest'
+import { creaControlloFerma } from './notaFerma.js'
+
+describe('creaControlloFerma', () => {
+  let controllaFerma
+
+  beforeEach(() => {
+    controllaFerma = creaControlloFerma()
+  })
+
+  // Frequenza che dista dal LA (110 Hz) i cent indicati
+  const la = (cent) => 110 * 2 ** (cent / 1200)
+
+  // Una lettura ogni 20 ms, da "inizio" a "fine" compresi, che scivola da un valore all'altro.
+  // Restituisce tutte le risposte, in ordine.
+  function suona({ inizio, fine, da, a = da }) {
+    const risposte = []
+    for (let ora = inizio; ora <= fine; ora += 20) {
+      const percorso = (ora - inizio) / (fine - inizio) // va da 0 a 1
+      risposte.push(controllaFerma(la(da + (a - da) * percorso), ora))
+    }
+    return risposte
+  }
+
+  it('aspetta mezzo secondo prima di dire che la nota è ferma', () => {
+    expect(suona({ inizio: 0, fine: 480, da: 0 })).not.toContain(true)
+    expect(controllaFerma(la(0), 500)).toBe(true)
+  })
+
+  it('non si fa ingannare da una nota che sta ancora scendendo', () => {
+    // Da +4 a -4 cent in un secondo: attraversa la zona giusta senza fermarsi
+    expect(suona({ inizio: 0, fine: 1000, da: 4, a: -4 })).not.toContain(true)
+  })
+
+  it('una nota trattenuta non diventa ferma da sola', () => {
+    suona({ inizio: 0, fine: 300, da: 0 })
+    expect(controllaFerma(null, 600)).toBe(false)
+    expect(controllaFerma(null, 1200)).toBe(false)
+  })
+
+  it('una nota già ferma resta ferma mentre è trattenuta', () => {
+    suona({ inizio: 0, fine: 500, da: 0 })
+    expect(controllaFerma(null, 900)).toBe(true)
+  })
+
+  it('dopo una pausa ricomincia a contare', () => {
+    suona({ inizio: 0, fine: 500, da: 0 })
+    controllaFerma(null, 700)
+    expect(controllaFerma(la(0), 1000)).toBe(false)
+  })
+
+  it('una lettura mancata non azzera il conto', () => {
+    suona({ inizio: 0, fine: 240, da: 0 })
+    controllaFerma(null, 260)
+    expect(suona({ inizio: 280, fine: 500, da: 0 }).at(-1)).toBe(true)
+  })
+
+  it('da ferma sopporta un piccolo tremolio, ma non un cambio di nota', () => {
+    suona({ inizio: 0, fine: 500, da: 0 })
+    expect(controllaFerma(la(3), 520)).toBe(true)
+    expect(controllaFerma(la(5), 540)).toBe(false)
+  })
+})

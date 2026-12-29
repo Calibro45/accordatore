@@ -18,8 +18,12 @@ export function cordaPiuVicina(hz, note) {
   return distanze.indexOf(Math.min(...distanze))
 }
 
+export function eIntonata(scarto) {
+  return Math.abs(scarto) <= TOLLERANZA
+}
+
 // Dice cosa fare con la corda. Tendere alza la nota, allentare la abbassa.
 export function indicazione(scarto) {
-  if (Math.abs(scarto) <= TOLLERANZA) return 'Intonata'
+  if (eIntonata(scarto)) return 'Intonata'
   return scarto < 0 ? 'Tendi' : 'Allenta'
 }

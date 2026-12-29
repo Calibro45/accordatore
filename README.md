@@ -4,7 +4,7 @@ Accordatore cromatico per chitarra che gira nel browser, pensato per l'iPhone. L
 
 **Indirizzo:** https://calibro45.github.io/accordatore/
 
-**Stato:** in sviluppo. Si sceglie l'accordatura e l'app dice se tendere o allentare la corda, e di quanto. Le letture sono stabilizzate.
+**Stato:** in sviluppo. Si sceglie l'accordatura e l'app dice se tendere o allentare la corda, e di quanto. Quando la corda è a posto e la nota è ferma, la lettura diventa verde.
 
 ## Tecnologie
 
@@ -22,7 +22,8 @@ In arrivo: installazione come PWA e uso offline.
 
 1. Scegli l'accordatura e, se serve, la trasposizione (mezzo tono o un tono sotto). L'app le ricorda.
 2. Premi "Avvia" e suona una corda: in "Auto" l'app trova da sola quella più vicina.
-3. Se una corda è molto scordata, "Auto" può scambiarla per quella accanto: in quel caso tocca la corda che vuoi accordare.
+3. Gira la chiavetta seguendo "Tendi" o "Allenta". Quando compare la spunta verde, la corda è accordata.
+4. Se una corda è molto scordata, "Auto" può scambiarla per quella accanto: in quel caso tocca la corda che vuoi accordare.
 
 ## Aggiungere un'accordatura
 
@@ -58,6 +59,7 @@ npm run dev     # apre il server di sviluppo su http://localhost:5173/accordator
 | `src/audio/filtro.js` | Le soglie per scartare il rumore e i cambiamenti invisibili |
 | `src/audio/mediana.js` | Il valore centrale di un gruppo di letture |
 | `src/audio/stabilizzatore.js` | Rende ferma la lettura e la mantiene per un secondo |
+| `src/audio/notaFerma.js` | Dice se la nota si è assestata o si sta ancora muovendo |
 | `src/audio/useGeneratore.js` | Un suono di prova, solo per lo sviluppo |
 | `src/musica/note.js` | Le formule: da frequenza a nota e cent |
 | `src/musica/accordature.js` | L'elenco delle accordature |

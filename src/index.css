@@ -78,6 +78,18 @@ select {
   background: #2b4a3a;
 }
 
+/* La corda accordata. Deve stare dopo la regola qui sopra: hanno la stessa importanza
+   (specificità), quindi vince l'ultima, e il verde si vede anche sulla corda scelta a mano */
+.corde .accordata {
+  border-color: #5fd38d;
+  background: #5fd38d;
+  color: #15181d;
+}
+
+.corde .accordata small {
+  color: inherit;
+}
+
 .onda {
   display: block;
   width: 100%;
@@ -100,6 +112,11 @@ select {
   font-size: 5rem;
   font-weight: 700;
   line-height: 1;
+}
+
+/* La corda è a posto e la nota è ferma */
+.accordata {
+  color: #5fd38d;
 }
 
 .sentita {

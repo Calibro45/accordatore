@@ -9,7 +9,8 @@ import Onda from './componenti/Onda.jsx'
 import PannelloGeneratore from './componenti/PannelloGeneratore.jsx'
 import SelettoreAccordatura from './componenti/SelettoreAccordatura.jsx'
 import { ACCORDATURE } from './musica/accordature.js'
-import { cordaPiuVicina, trasponi } from './musica/corde.js'
+import { cordaPiuVicina, eIntonata, trasponi } from './musica/corde.js'
+import { cent, frequenza } from './musica/note.js'
 import { leggiPreferenze, salvaPreferenze } from './preferenze.js'
 
 const TESTO_PULSANTE = {
@@ -26,7 +27,7 @@ function App() {
 
   // Ne è acceso al massimo uno. Da qui in poi non importa da dove arriva il suono.
   const analyser = analyserMicrofono ?? generatore.analyser
-  const hz = usePitch(analyser)
+  const { hz, ferma: notaFerma } = usePitch(analyser)
 
   // Passiamo la funzione senza chiamarla: React la esegue solo alla prima apertura
   const [preferenze, setPreferenze] = useState(leggiPreferenze)
@@ -44,6 +45,10 @@ function App() {
   // Vale la corda scelta a mano; se non c'è, quella più vicina al suono (se c'è un suono)
   const cordaAttuale = cordaScelta ?? (hz === null ? null : cordaPiuVicina(hz, note))
   const obiettivo = cordaAttuale === null ? null : note[cordaAttuale]
+  // Arrotondiamo una volta sola, così numero, indicazione e verde sono sempre d'accordo
+  const scarto = hz === null ? null : Math.round(cent(hz, frequenza(obiettivo)))
+  // Non basta passare per la nota giusta: bisogna anche fermarsi lì
+  const accordata = scarto !== null && notaFerma && eIntonata(scarto)
 
   return (
     <main>
@@ -51,7 +56,13 @@ function App() {
       <p>TUNEIQ accordatore personalizzato.</p>
 
       <SelettoreAccordatura preferenze={preferenze} onCambia={cambiaPreferenze} />
-      <Corde note={note} scelta={cordaScelta} attuale={cordaAttuale} onScegli={setCordaScelta} />
+      <Corde
+        note={note}
+        scelta={cordaScelta}
+        attuale={cordaAttuale}
+        accordata={accordata}
+        onScegli={setCordaScelta}
+      />
 
       {/* "() => ferma()" e non "ferma": altrimenti riceverebbe l'evento del clic come messaggio */}
       <button
@@ -64,7 +75,7 @@ function App() {
 
       {stato === 'in attesa' && <p>Consenti l’uso del microfono per continuare.</p>}
       {errore && <p role="alert">{errore}</p>}
-      {analyser && <Lettura hz={hz} obiettivo={obiettivo} />}
+      {analyser && <Lettura hz={hz} obiettivo={obiettivo} scarto={scarto} accordata={accordata} />}
       {analyser && <Onda analyser={analyser} />}
       {diagnosi && <Diagnosi dati={diagnosi} analyser={analyser} />}
 
