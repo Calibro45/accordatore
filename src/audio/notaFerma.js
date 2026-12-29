@@ -5,8 +5,9 @@
 
 import { cent } from '../musica/note.js'
 
-// Per quanti millisecondi la nota deve restare ferma
-const DURATA = 500
+// Per quanti millisecondi la nota deve restare ferma.
+// Provato su iPhone: la 6ª corda può fermarsi per mezzo secondo e poi scendere ancora.
+const DURATA = 900
 
 // Di quanti cent può spostarsi in quel tempo ed essere ancora considerata ferma.
 // Provato su iPhone: con 2 la 6ª corda risultava ferma mentre scendeva ancora, piano.
@@ -16,7 +17,7 @@ const MOVIMENTO_MASSIMO = 1
 const PAUSA_MASSIMA = 100
 
 /**
- * Crea un controllo che ricorda le letture dell'ultimo mezzo secondo (una closure,
+ * Crea un controllo che ricorda le letture più recenti (una closure,
  * come lo stabilizzatore).
  *
  * La funzione restituita riceve la frequenza stabilizzata, oppure null se in questo momento
@@ -35,7 +36,7 @@ export function creaControlloFerma() {
     if (ultima && ora - ultima.ora > PAUSA_MASSIMA) recenti = []
     recenti.push({ hz, ora })
 
-    // Toglie le letture più vecchie di mezzo secondo, tenendone una che copra l'inizio
+    // Toglie le letture più vecchie di DURATA, tenendone una che copra l'inizio
     while (recenti.length > 1 && ora - recenti[1].ora >= DURATA) recenti.shift()
 
     const frequenze = recenti.map((lettura) => lettura.hz)
