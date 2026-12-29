@@ -8,11 +8,8 @@ import { cent } from '../musica/note.js'
 // Per quanti millisecondi la nota deve restare ferma
 const DURATA = 500
 
-// Di quanti cent può spostarsi in quel tempo. Le soglie sono due: per diventare "ferma" serve
-// poco movimento, per smettere di esserlo ne serve di più. Con una soglia sola, una nota
-// proprio al limite farebbe lampeggiare il segnale. Questa tecnica si chiama isteresi.
-const MOVIMENTO_PER_FERMARSI = 2
-const MOVIMENTO_PER_RIPARTIRE = 4
+// Di quanti cent può spostarsi in quel tempo ed essere ancora considerata ferma
+const MOVIMENTO_MASSIMO = 2
 
 // Una lettura mancata ogni tanto è normale. Oltre questi millisecondi il suono si è interrotto.
 const PAUSA_MASSIMA = 100
@@ -42,8 +39,7 @@ export function creaControlloFerma() {
 
     const frequenze = recenti.map((lettura) => lettura.hz)
     const movimento = cent(Math.max(...frequenze), Math.min(...frequenze))
-    const limite = ferma ? MOVIMENTO_PER_RIPARTIRE : MOVIMENTO_PER_FERMARSI
-    ferma = ora - recenti[0].ora >= DURATA && movimento <= limite
+    ferma = ora - recenti[0].ora >= DURATA && movimento <= MOVIMENTO_MASSIMO
     return ferma
   }
 }

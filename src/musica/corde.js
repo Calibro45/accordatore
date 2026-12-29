@@ -22,6 +22,17 @@ export function eIntonata(scarto) {
   return Math.abs(scarto) <= TOLLERANZA
 }
 
+// Decide se il segnale verde è acceso. Restituisce la nota accordata, oppure null se è spento.
+//
+// Per accendersi serve una nota intonata e ferma. Una volta acceso si spegne solo se la nota
+// esce dalla zona giusta: un piccolo movimento lì dentro non conta. Per questo la funzione
+// deve sapere qual era la risposta precedente.
+export function notaAccordata(precedente, { obiettivo, scarto, ferma }) {
+  if (scarto === null || !eIntonata(scarto)) return null
+  // Confrontare la nota serve quando si passa a un'altra corda: il verde non va ereditato
+  return ferma || precedente === obiettivo ? obiettivo : null
+}
+
 // Dice cosa fare con la corda. Tendere alza la nota, allentare la abbassa.
 export function indicazione(scarto) {
   if (eIntonata(scarto)) return 'Intonata'

@@ -55,9 +55,9 @@ describe('creaControlloFerma', () => {
     expect(suona({ inizio: 280, fine: 500, da: 0 }).at(-1)).toBe(true)
   })
 
-  it('da ferma sopporta un piccolo tremolio, ma non un cambio di nota', () => {
+  it('sopporta un piccolo tremolio, ma non un vero movimento', () => {
     suona({ inizio: 0, fine: 500, da: 0 })
-    expect(controllaFerma(la(3), 520)).toBe(true)
-    expect(controllaFerma(la(5), 540)).toBe(false)
+    expect(controllaFerma(la(1), 520)).toBe(true)
+    expect(controllaFerma(la(3), 540)).toBe(false)
   })
 })

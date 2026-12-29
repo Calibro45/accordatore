@@ -9,7 +9,7 @@ import Onda from './componenti/Onda.jsx'
 import PannelloGeneratore from './componenti/PannelloGeneratore.jsx'
 import SelettoreAccordatura from './componenti/SelettoreAccordatura.jsx'
 import { ACCORDATURE } from './musica/accordature.js'
-import { cordaPiuVicina, eIntonata, trasponi } from './musica/corde.js'
+import { cordaPiuVicina, notaAccordata, trasponi } from './musica/corde.js'
 import { cent, frequenza } from './musica/note.js'
 import { leggiPreferenze, salvaPreferenze } from './preferenze.js'
 
@@ -47,8 +47,15 @@ function App() {
   const obiettivo = cordaAttuale === null ? null : note[cordaAttuale]
   // Arrotondiamo una volta sola, così numero, indicazione e verde sono sempre d'accordo
   const scarto = hz === null ? null : Math.round(cent(hz, frequenza(obiettivo)))
-  // Non basta passare per la nota giusta: bisogna anche fermarsi lì
-  const accordata = scarto !== null && notaFerma && eIntonata(scarto)
+
+  // La nota accordata in questo momento (numero MIDI), oppure null. È uno stato perché per
+  // decidere se il verde resta acceso bisogna ricordare se lo era già.
+  const [verde, setVerde] = useState(null)
+  const nuovoVerde = notaAccordata(verde, { obiettivo, scarto, ferma: notaFerma })
+  // React permette di aggiornare lo stato mentre disegna, purché dentro un "if": senza,
+  // ridisegnerebbe all'infinito.
+  if (nuovoVerde !== verde) setVerde(nuovoVerde)
+  const accordata = nuovoVerde !== null
 
   return (
     <main>

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { cordaPiuVicina, eIntonata, indicazione, trasponi } from './corde.js'
+import { cordaPiuVicina, eIntonata, indicazione, notaAccordata, trasponi } from './corde.js'
 import { frequenza, nomeNota } from './note.js'
 
 const STANDARD = [40, 45, 50, 55, 59, 64]
@@ -48,6 +48,30 @@ describe('eIntonata', () => {
     expect(eIntonata(3)).toBe(true)
     expect(eIntonata(-4)).toBe(false)
     expect(eIntonata(4)).toBe(false)
+  })
+})
+
+describe('notaAccordata', () => {
+  const MI = 40
+  const LA = 45
+
+  it('si accende solo se la nota è intonata e ferma', () => {
+    expect(notaAccordata(null, { obiettivo: MI, scarto: 1, ferma: true })).toBe(MI)
+    expect(notaAccordata(null, { obiettivo: MI, scarto: 1, ferma: false })).toBe(null)
+    expect(notaAccordata(null, { obiettivo: MI, scarto: 9, ferma: true })).toBe(null)
+  })
+
+  it('resta acceso se la nota si muove dentro la zona giusta', () => {
+    expect(notaAccordata(MI, { obiettivo: MI, scarto: -3, ferma: false })).toBe(MI)
+  })
+
+  it('si spegne se la nota esce dalla zona o sparisce', () => {
+    expect(notaAccordata(MI, { obiettivo: MI, scarto: 4, ferma: true })).toBe(null)
+    expect(notaAccordata(MI, { obiettivo: null, scarto: null, ferma: true })).toBe(null)
+  })
+
+  it('non passa da una corda all’altra', () => {
+    expect(notaAccordata(MI, { obiettivo: LA, scarto: 2, ferma: false })).toBe(null)
   })
 })
 
