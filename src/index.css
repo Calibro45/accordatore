@@ -63,6 +63,21 @@ select {
   gap: 0.25rem;
 }
 
+/* Tutta la riga si può toccare, non solo il quadratino */
+.suono {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  margin-top: 0.5rem;
+}
+
+.suono input {
+  width: 1.25rem;
+  height: 1.25rem;
+  accent-color: var(--verde);
+}
+
 .corde {
   display: grid;
   /* Sei colonne uguali, una per corda */

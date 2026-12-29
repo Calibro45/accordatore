@@ -4,7 +4,7 @@ Accordatore cromatico per chitarra che gira nel browser, pensato per l'iPhone. L
 
 **Indirizzo:** https://calibro45.github.io/tuneiq/
 
-**Stato:** in sviluppo. Si sceglie l'accordatura e l'app dice se tendere o allentare la corda, e di quanto. Quando la corda è a posto e la nota è ferma, la lettura diventa verde.
+**Stato:** in sviluppo. Si sceglie l'accordatura e l'app dice se tendere o allentare la corda, e di quanto. Quando la corda è a posto e la nota è ferma, la lettura diventa verde e si sente un bip.
 
 ## Tecnologie
 
@@ -22,9 +22,10 @@ In arrivo: installazione come PWA e uso offline.
 
 1. Scegli l'accordatura e, se serve, la trasposizione (mezzo tono o un tono sotto). L'app le ricorda.
 2. Premi "Avvia" e suona una corda: in "Auto" l'app trova da sola quella più vicina.
-3. Gira la chiavetta seguendo "Tendi" o "Allenta". Quando compare la spunta verde, la corda è accordata.
-4. Se una corda è molto scordata, "Auto" può scambiarla per quella accanto: in quel caso tocca la corda che vuoi accordare.
-5. Se cambi app o arriva una telefonata, l'accordatore va in pausa e il microfono si spegne. Per riprendere premi "Avvia".
+3. Gira la chiavetta seguendo "Tendi" o "Allenta". Quando compare la spunta verde e senti il bip, la corda è accordata. Il bip suona una volta sola per corda e si può spegnere.
+4. Suona una corda alla volta, fermando le altre con la mano: se ne vibrano più insieme, l'app non riconosce la nota.
+5. Se una corda è molto scordata, "Auto" può scambiarla per quella accanto: in quel caso tocca la corda che vuoi accordare.
+6. Se cambi app o arriva una telefonata, l'accordatore va in pausa e il microfono si spegne. Per riprendere premi "Avvia".
 
 ## Aggiungere un'accordatura
 
@@ -64,6 +65,8 @@ npm run dev     # apre il server di sviluppo su http://localhost:5173/tuneiq/
 | `src/audio/correttoreOttava.js` | Corregge i salti di ottava mentre una corda si spegne |
 | `src/audio/volume.js` | Misura quanto è forte il suono |
 | `src/audio/notaFerma.js` | Dice se la nota si è assestata o si sta ancora muovendo |
+| `src/audio/bip.js` | Il suono di "corda intonata" |
+| `src/audio/useBip.js` | Decide quando farlo sentire |
 | `src/audio/useGeneratore.js` | Un suono di prova, solo per lo sviluppo |
 | `src/musica/note.js` | Le formule: da frequenza a nota e cent |
 | `src/musica/accordature.js` | L'elenco delle accordature |

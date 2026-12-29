@@ -1,5 +1,5 @@
 import { PitchDetector } from 'pitchy'
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { creaCorrettoreOttava } from './correttoreOttava.js'
 import { cambiaAbbastanza, letturaValida, VOLUME_MINIMO } from './filtro.js'
 import { creaControlloFerma } from './notaFerma.js'
@@ -10,13 +10,23 @@ import { calcolaVolume } from './volume.js'
 const NESSUNA_NOTA = { hz: null, ferma: false }
 
 /**
- * Legge di continuo un AnalyserNode e restituisce { hz, ferma }:
+ * Legge di continuo un AnalyserNode e restituisce { hz, ferma, ignoraPer }:
  *
  * hz:    la frequenza della nota, già stabilizzata, oppure null se non c'è una nota riconoscibile
  * ferma: true se la nota si è assestata, false se si sta ancora muovendo
+ * ignoraPer: funzione che sospende le letture per un certo numero di millisecondi. Serve quando
+ *            è l'app a fare rumore. Intanto resta visibile l'ultima nota.
  */
 export function usePitch(analyser) {
   const [lettura, setLettura] = useState(NESSUNA_NOTA)
+  const ignoraFino = useRef(0) // l'ora, in millisecondi, in cui si ricomincia a leggere
+
+  // useCallback fa sì che la funzione sia sempre la stessa a ogni ridisegno: chi la usa
+  // in un useEffect non lo farebbe ripartire ogni volta per niente.
+  const ignoraPer = useCallback((millisecondi) => {
+    // performance.now() è lo stesso orologio di requestAnimationFrame
+    ignoraFino.current = performance.now() + millisecondi
+  }, [])
 
   useEffect(() => {
     if (!analyser) return
@@ -36,6 +46,11 @@ export function usePitch(analyser) {
 
     // requestAnimationFrame passa da solo l'ora del fotogramma, in millisecondi
     function leggi(ora) {
+      if (ora < ignoraFino.current) {
+        idFotogramma = requestAnimationFrame(leggi)
+        return
+      }
+
       analyser.getFloatTimeDomainData(campioni)
       const [frequenza, chiarezza] = rilevatore.findPitch(campioni, sampleRate)
       const siSente = letturaValida(frequenza, chiarezza)
@@ -59,5 +74,5 @@ export function usePitch(analyser) {
     }
   }, [analyser])
 
-  return lettura
+  return { ...lettura, ignoraPer }
 }

@@ -9,7 +9,7 @@ import { ACCORDATURE, TRASPOSIZIONI } from './musica/accordature.js'
 // Ha ancora il primo nome dell'app: cambiandolo si perderebbero le scelte già salvate.
 const CHIAVE = 'accordatore.preferenze'
 
-const PREDEFINITE = { accordatura: 'standard', trasposizione: 0 }
+const PREDEFINITE = { accordatura: 'standard', trasposizione: 0, suono: true }
 
 export function leggiPreferenze() {
   try {
@@ -24,6 +24,7 @@ export function leggiPreferenze() {
     return {
       accordatura: accordaturaValida ? salvate.accordatura : PREDEFINITE.accordatura,
       trasposizione: trasposizioneValida ? salvate.trasposizione : PREDEFINITE.trasposizione,
+      suono: typeof salvate.suono === 'boolean' ? salvate.suono : PREDEFINITE.suono,
     }
   } catch {
     // Prima apertura (non c'è nulla di salvato), testo illeggibile o archivio bloccato
@@ -31,9 +32,9 @@ export function leggiPreferenze() {
   }
 }
 
-export function salvaPreferenze({ accordatura, trasposizione }) {
+export function salvaPreferenze({ accordatura, trasposizione, suono }) {
   try {
-    localStorage.setItem(CHIAVE, JSON.stringify({ accordatura, trasposizione }))
+    localStorage.setItem(CHIAVE, JSON.stringify({ accordatura, trasposizione, suono }))
   } catch {
     // Archivio pieno o bloccato: l'app funziona lo stesso, ma non ricorderà la scelta
   }

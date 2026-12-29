@@ -1,7 +1,9 @@
 import { useState } from 'react'
+import { useBip } from './audio/useBip.js'
 import { useGeneratore } from './audio/useGeneratore.js'
 import { useMicrofono } from './audio/useMicrofono.js'
 import { usePitch } from './audio/usePitch.js'
+import CasellaSuono from './componenti/CasellaSuono.jsx'
 import Corde from './componenti/Corde.jsx'
 import Diagnosi from './componenti/Diagnosi.jsx'
 import Lettura from './componenti/Lettura.jsx'
@@ -27,7 +29,7 @@ function App() {
 
   // Ne è acceso al massimo uno. Da qui in poi non importa da dove arriva il suono.
   const analyser = analyserMicrofono ?? generatore.analyser
-  const { hz, ferma: notaFerma } = usePitch(analyser)
+  const { hz, ferma: notaFerma, ignoraPer } = usePitch(analyser)
 
   // Passiamo la funzione senza chiamarla: React la esegue solo alla prima apertura
   const [preferenze, setPreferenze] = useState(leggiPreferenze)
@@ -57,12 +59,18 @@ function App() {
   if (nuovoVerde !== verde) setVerde(nuovoVerde)
   const accordata = nuovoVerde !== null
 
+  useBip({ analyser, verde: nuovoVerde, acceso: preferenze.suono, ignoraPer })
+
   return (
     <main>
       <h1>TuneIQ</h1>
       <p>Accordatore cromatico per chitarra</p>
 
       <SelettoreAccordatura preferenze={preferenze} onCambia={cambiaPreferenze} />
+      <CasellaSuono
+        acceso={preferenze.suono}
+        onCambia={(suono) => cambiaPreferenze({ ...preferenze, suono })}
+      />
       <Corde
         note={note}
         scelta={cordaScelta}
