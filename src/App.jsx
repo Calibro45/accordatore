@@ -59,8 +59,8 @@ function App() {
 
   return (
     <main>
-      <h1>Accordatore</h1>
-      <p>TUNEIQ accordatore personalizzato.</p>
+      <h1>TuneIQ</h1>
+      <p>Accordatore cromatico per chitarra</p>
 
       <SelettoreAccordatura preferenze={preferenze} onCambia={cambiaPreferenze} />
       <Corde

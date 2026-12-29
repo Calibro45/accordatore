@@ -1,8 +1,8 @@
-# Accordatore
+# TuneIQ
 
 Accordatore cromatico per chitarra che gira nel browser, pensato per l'iPhone. L'audio del microfono viene analizzato sul dispositivo e non viene mai inviato altrove.
 
-**Indirizzo:** https://calibro45.github.io/accordatore/
+**Indirizzo:** https://calibro45.github.io/tuneiq/
 
 **Stato:** in sviluppo. Si sceglie l'accordatura e l'app dice se tendere o allentare la corda, e di quanto. Quando la corda è a posto e la nota è ferma, la lettura diventa verde.
 
@@ -35,7 +35,7 @@ Serve Node.js 22.12 o successivo; il progetto è sviluppato con la versione 26.
 
 ```bash
 npm install     # solo la prima volta
-npm run dev     # apre il server di sviluppo su http://localhost:5173/accordatore/
+npm run dev     # apre il server di sviluppo su http://localhost:5173/tuneiq/
 ```
 
 | Comando | A cosa serve |

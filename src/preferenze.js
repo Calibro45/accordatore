@@ -6,6 +6,7 @@ import { ACCORDATURE, TRASPOSIZIONI } from './musica/accordature.js'
 
 // L'archivio è in comune con gli altri siti sotto lo stesso indirizzo github.io:
 // il prefisso evita di confondersi con i loro dati.
+// Ha ancora il primo nome dell'app: cambiandolo si perderebbero le scelte già salvate.
 const CHIAVE = 'accordatore.preferenze'
 
 const PREDEFINITE = { accordatura: 'standard', trasposizione: 0 }
