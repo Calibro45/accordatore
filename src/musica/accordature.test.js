@@ -24,9 +24,15 @@ describe('ACCORDATURE', () => {
     expect(nomiCorde(id)).toBe(nomi)
   })
 
-  // Questi due controlli valgono per tutte, anche per quelle aggiunte in futuro
-  it('ogni accordatura ha sei corde', () => {
-    ACCORDATURE.forEach(({ note }) => expect(note).toHaveLength(6))
+  // I controlli da qui in poi valgono anche per le accordature aggiunte in futuro
+  it('ogni accordatura ha sei corde, tranne la cromatica', () => {
+    const conCorde = ACCORDATURE.filter((accordatura) => accordatura.id !== 'cromatica')
+    conCorde.forEach(({ note }) => expect(note).toHaveLength(6))
+  })
+
+  it('la cromatica non ha corde', () => {
+    const cromatica = ACCORDATURE.find((accordatura) => accordatura.id === 'cromatica')
+    expect(cromatica.note).toHaveLength(0)
   })
 
   it('non ci sono id ripetuti', () => {

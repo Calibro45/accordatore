@@ -3,7 +3,9 @@
 // id:   il nome salvato nelle preferenze. Una volta pubblicato è meglio non cambiarlo.
 // nome: il testo mostrato nel menu.
 // note: i numeri MIDI delle corde, dalla 6ª (grave) alla 1ª (acuta).
+//       Vuoto per la cromatica: lì si accorda sulla nota più vicina, non su una corda.
 export const ACCORDATURE = [
+  { id: 'cromatica', nome: 'Cromatica', note: [] },
   { id: 'standard', nome: 'Standard', note: [40, 45, 50, 55, 59, 64] }, // E A D G B E
   { id: 'dropD', nome: 'Drop D', note: [38, 45, 50, 55, 59, 64] }, // D A D G B E
   { id: 'doubleDropD', nome: 'Double Drop D', note: [38, 45, 50, 55, 59, 62] }, // D A D G B D

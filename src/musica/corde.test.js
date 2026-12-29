@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { cordaPiuVicina, eIntonata, indicazione, notaAccordata, trasponi } from './corde.js'
+import {
+  cordaPiuVicina,
+  eIntonata,
+  indicazione,
+  notaAccordata,
+  trasponi,
+  trovaObiettivo,
+} from './corde.js'
 import { frequenza, nomeNota } from './note.js'
 
 const STANDARD = [40, 45, 50, 55, 59, 64]
@@ -39,6 +46,43 @@ describe('cordaPiuVicina', () => {
     // È un limite noto: un LA sceso di tre semitoni è più vicino al MI.
     // In questo caso la corda va scelta a mano.
     expect(cordaPiuVicina(frequenza(42), STANDARD)).toBe(0)
+  })
+})
+
+describe('trovaObiettivo', () => {
+  it('in automatico sceglie la corda più vicina', () => {
+    const obiettivo = trovaObiettivo({ hz: 110, note: STANDARD, cordaScelta: null })
+    expect(obiettivo).toEqual({ corda: 1, nota: 45 })
+  })
+
+  it('in automatico, senza suono, non indica nessuna corda', () => {
+    const obiettivo = trovaObiettivo({ hz: null, note: STANDARD, cordaScelta: null })
+    expect(obiettivo).toEqual({ corda: null, nota: null })
+  })
+
+  it('rispetta la corda scelta a mano, anche la 6ª che è la numero 0', () => {
+    const obiettivo = trovaObiettivo({ hz: 110, note: STANDARD, cordaScelta: 0 })
+    expect(obiettivo).toEqual({ corda: 0, nota: 40 })
+  })
+
+  it('mostra la corda scelta a mano anche senza suono', () => {
+    const obiettivo = trovaObiettivo({ hz: null, note: STANDARD, cordaScelta: 2 })
+    expect(obiettivo).toEqual({ corda: 2, nota: 50 })
+  })
+
+  it('in cromatica sceglie la nota più vicina', () => {
+    const obiettivo = trovaObiettivo({ hz: 185, note: [], cordaScelta: null })
+    expect(obiettivo).toEqual({ corda: null, nota: 54 })
+  })
+
+  it('in cromatica, senza suono, non indica nessuna nota', () => {
+    const obiettivo = trovaObiettivo({ hz: null, note: [], cordaScelta: null })
+    expect(obiettivo).toEqual({ corda: null, nota: null })
+  })
+
+  it('in cromatica, ignora la corda scelta a mano in precedenza', () => {
+    const obiettivo = trovaObiettivo({ hz: null, note: [], cordaScelta: 2 })
+    expect(obiettivo).toEqual({ corda: null, nota: null })
   })
 })
 

@@ -11,7 +11,7 @@ import Onda from './componenti/Onda.jsx'
 import PannelloGeneratore from './componenti/PannelloGeneratore.jsx'
 import SelettoreAccordatura from './componenti/SelettoreAccordatura.jsx'
 import { ACCORDATURE } from './musica/accordature.js'
-import { cordaPiuVicina, notaAccordata, trasponi } from './musica/corde.js'
+import { notaAccordata, trasponi, trovaObiettivo } from './musica/corde.js'
 import { cent, frequenza } from './musica/note.js'
 import { leggiPreferenze, salvaPreferenze } from './preferenze.js'
 
@@ -44,9 +44,9 @@ function App() {
   // Il resto si calcola da ciò che abbiamo già, quindi non serve altro stato
   const accordatura = ACCORDATURE.find(({ id }) => id === preferenze.accordatura)
   const note = trasponi(accordatura.note, preferenze.trasposizione)
-  // Vale la corda scelta a mano; se non c'è, quella più vicina al suono (se c'è un suono)
-  const cordaAttuale = cordaScelta ?? (hz === null ? null : cordaPiuVicina(hz, note))
-  const obiettivo = cordaAttuale === null ? null : note[cordaAttuale]
+  const cromatica = note.length === 0 // la cromatica è l'unica senza corde
+  // "nota: obiettivo" prende il campo "nota" e qui lo chiama "obiettivo"
+  const { corda: cordaAttuale, nota: obiettivo } = trovaObiettivo({ hz, note, cordaScelta })
   // Arrotondiamo una volta sola, così numero, indicazione e verde sono sempre d'accordo
   const scarto = hz === null ? null : Math.round(cent(hz, frequenza(obiettivo)))
 
@@ -66,18 +66,24 @@ function App() {
       <h1>TuneIQ</h1>
       <p>Accordatore cromatico per chitarra</p>
 
-      <SelettoreAccordatura preferenze={preferenze} onCambia={cambiaPreferenze} />
+      <SelettoreAccordatura
+        preferenze={preferenze}
+        cromatica={cromatica}
+        onCambia={cambiaPreferenze}
+      />
       <CasellaSuono
         acceso={preferenze.suono}
         onCambia={(suono) => cambiaPreferenze({ ...preferenze, suono })}
       />
-      <Corde
-        note={note}
-        scelta={cordaScelta}
-        attuale={cordaAttuale}
-        accordata={accordata}
-        onScegli={setCordaScelta}
-      />
+      {!cromatica && (
+        <Corde
+          note={note}
+          scelta={cordaScelta}
+          attuale={cordaAttuale}
+          accordata={accordata}
+          onScegli={setCordaScelta}
+        />
+      )}
 
       {/* "() => ferma()" e non "ferma": altrimenti riceverebbe l'evento del clic come messaggio */}
       <button

@@ -2,7 +2,7 @@ import { ACCORDATURE, TRASPOSIZIONI } from '../musica/accordature.js'
 
 // I due menu: quale accordatura e quanto abbassarla.
 // Non conserva la scelta: la riceve da App.jsx e avvisa con onCambia quando cambia.
-function SelettoreAccordatura({ preferenze, onCambia }) {
+function SelettoreAccordatura({ preferenze, cromatica, onCambia }) {
   return (
     <div className="selettore">
       <label>
@@ -19,22 +19,24 @@ function SelettoreAccordatura({ preferenze, onCambia }) {
         </select>
       </label>
 
-      <label>
-        Trasposizione
-        <select
-          value={preferenze.trasposizione}
-          // Il valore di un <select> è sempre testo: Number lo riporta a numero
-          onChange={(evento) =>
-            onCambia({ ...preferenze, trasposizione: Number(evento.target.value) })
-          }
-        >
-          {TRASPOSIZIONI.map(({ semitoni, nome }) => (
-            <option key={semitoni} value={semitoni}>
-              {nome}
-            </option>
-          ))}
-        </select>
-      </label>
+      {!cromatica && (
+        <label>
+          Trasposizione
+          <select
+            value={preferenze.trasposizione}
+            // Il valore di un <select> è sempre testo: Number lo riporta a numero
+            onChange={(evento) =>
+              onCambia({ ...preferenze, trasposizione: Number(evento.target.value) })
+            }
+          >
+            {TRASPOSIZIONI.map(({ semitoni, nome }) => (
+              <option key={semitoni} value={semitoni}>
+                {nome}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
     </div>
   )
 }

@@ -1,7 +1,7 @@
 // Dalle note di un'accordatura alla corda da accordare.
 // Solo funzioni pure, come in note.js.
 
-import { cent, frequenza } from './note.js'
+import { cent, frequenza, notaVicina } from './note.js'
 
 // Entro questo scarto, in cent, la corda si considera intonata
 const TOLLERANZA = 3
@@ -16,6 +16,27 @@ export function cordaPiuVicina(hz, note) {
   // Math.abs toglie il segno: qui conta quanto è lontana, non da che parte
   const distanze = note.map((nota) => Math.abs(cent(hz, frequenza(nota))))
   return distanze.indexOf(Math.min(...distanze))
+}
+
+// Decide quale nota bisogna raggiungere. Restituisce { corda, nota }:
+//
+// corda: la posizione nell'accordatura (0 è la 6ª), oppure null se non c'è una corda da indicare
+// nota:  il numero MIDI da raggiungere, oppure null se non si sa ancora quale sia
+export function trovaObiettivo({ hz, note, cordaScelta }) {
+  // Cromatica. Va controllata per prima: una corda scelta a mano prima di passare
+  // alla cromatica è ancora in memoria, ma qui non esiste.
+  if (note.length === 0) {
+    return { corda: null, nota: hz === null ? null : notaVicina(hz) }
+  }
+
+  // Il confronto con null è voluto: "if (cordaScelta)" salterebbe la 6ª corda, che è la numero 0
+  if (cordaScelta !== null) return { corda: cordaScelta, nota: note[cordaScelta] }
+
+  // In automatico, senza suono, non si può sapere quale corda si vuole accordare
+  if (hz === null) return { corda: null, nota: null }
+
+  const corda = cordaPiuVicina(hz, note)
+  return { corda, nota: note[corda] }
 }
 
 export function eIntonata(scarto) {
