@@ -1,11 +1,23 @@
 /* Stile essenziale e provvisorio: la grafica vera arriverà più avanti. */
 
+/* La palette: ogni colore ha un nome e si cambia solo qui.
+   Nel resto del file si usa var(--nome), mai il codice del colore. */
+:root {
+  --sfondo: #15181d;
+  --superficie: #20252d; /* pulsanti e menu, appena più chiari dello sfondo */
+  --bordo: #6b7585;
+  --testo: #f2f4f7;
+  --testo-tenue: #a7b0bd; /* informazioni secondarie */
+  --verde: #5fd38d; /* corda in uso e corda intonata */
+  --verde-scuro: #2b4a3a; /* la scelta dell'utente */
+}
+
 :root {
   /* Dice al browser che la pagina è scura, così adatta anche pulsanti e barre */
   color-scheme: dark;
   font-family: system-ui, sans-serif;
-  background: #15181d;
-  color: #f2f4f7;
+  background: var(--sfondo);
+  color: var(--testo);
 }
 
 body {
@@ -24,7 +36,15 @@ select {
   /* Almeno 44px di altezza: è la misura comoda da toccare con un dito */
   min-height: 3rem;
   padding: 0 2rem;
+  border: 2px solid var(--bordo);
+  border-radius: 0.5rem;
+  background: var(--superficie);
+  color: inherit;
   font: inherit;
+}
+
+button:disabled {
+  opacity: 0.5;
 }
 
 select {
@@ -53,10 +73,6 @@ select {
 
 .corde button {
   padding: 0;
-  border: 2px solid #a7b0bd;
-  border-radius: 0.5rem;
-  background: none;
-  color: inherit;
 }
 
 .corde .auto {
@@ -65,25 +81,25 @@ select {
 
 .corde small {
   display: block;
-  color: #a7b0bd;
+  color: var(--testo-tenue);
 }
 
 /* La corda che si sta accordando */
 .corde .attuale {
-  border-color: #5fd38d;
+  border-color: var(--verde);
 }
 
 /* La scelta dell'utente: "Auto" oppure una corda */
 .corde [aria-pressed='true'] {
-  background: #2b4a3a;
+  background: var(--verde-scuro);
 }
 
 /* La corda accordata. Deve stare dopo la regola qui sopra: hanno la stessa importanza
    (specificità), quindi vince l'ultima, e il verde si vede anche sulla corda scelta a mano */
 .corde .accordata {
-  border-color: #5fd38d;
-  background: #5fd38d;
-  color: #15181d;
+  border-color: var(--verde);
+  background: var(--verde);
+  color: var(--sfondo);
 }
 
 .corde .accordata small {
@@ -95,11 +111,12 @@ select {
   width: 100%;
   height: 10rem;
   margin-top: 1.5rem;
+  color: var(--verde); /* Onda.jsx disegna la linea con questo colore */
 }
 
 .diagnosi {
   font-size: 0.85rem;
-  color: #a7b0bd;
+  color: var(--testo-tenue);
 }
 
 .lettura {
@@ -116,12 +133,12 @@ select {
 
 /* La corda è a posto e la nota è ferma */
 .accordata {
-  color: #5fd38d;
+  color: var(--verde);
 }
 
 .sentita {
   font-size: 0.85rem;
-  color: #a7b0bd;
+  color: var(--testo-tenue);
 }
 
 .generatore {
@@ -129,5 +146,5 @@ select {
   justify-items: center;
   gap: 1rem;
   margin-top: 2rem;
-  border: 1px dashed #a7b0bd;
+  border: 1px dashed var(--bordo);
 }

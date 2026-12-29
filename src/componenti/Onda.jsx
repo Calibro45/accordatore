@@ -1,7 +1,5 @@
 import { useEffect, useRef } from 'react'
 
-const COLORE = '#5fd38d'
-
 // Senza controllo automatico del volume il segnale è debole: lo ingrandiamo
 // solo nel disegno, i campioni restano quelli originali.
 const INGRANDIMENTO = 20
@@ -14,6 +12,8 @@ function Onda({ analyser }) {
   useEffect(() => {
     const canvas = canvasRef.current
     const penna = canvas.getContext('2d')
+    // Il canvas non capisce var(--verde): chiediamo al browser il colore già calcolato dal CSS
+    const colore = getComputedStyle(canvas).color
     // Creato una volta sola e riempito di nuovo a ogni fotogramma, per non sprecare memoria
     const campioni = new Float32Array(analyser.fftSize)
     let idFotogramma
@@ -31,7 +31,7 @@ function Onda({ analyser }) {
       }
 
       penna.clearRect(0, 0, larghezza, altezza)
-      penna.strokeStyle = COLORE
+      penna.strokeStyle = colore
       penna.lineWidth = 2 * window.devicePixelRatio
       penna.beginPath()
       campioni.forEach((valore, i) => {
