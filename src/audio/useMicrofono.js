@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { creaAnalyser } from './creaAnalyser.js'
 import { messaggioErrore } from './erroriMicrofono.js'
+import { osservaInterruzioni } from './interruzioni.js'
 
 // Il browser "migliora" la voce per le chiamate, ma così deforma il suono della chitarra.
 // Sono richieste, non ordini: il dispositivo può ignorarle.
@@ -10,8 +11,11 @@ const OPZIONI_AUDIO = {
   autoGainControl: false,
 }
 
+const IN_PAUSA = 'Accordatore in pausa. Premi "Avvia" per riprendere.'
+
 // Rilascia tutto quello che una sessione ha aperto.
 function chiudiSessione(sessione) {
+  sessione?.smettiDiOsservare?.() // "?.()" la chiama solo se esiste già
   // Fermare le tracce è ciò che spegne davvero il microfono (e il pallino arancione su iOS)
   sessione?.flusso?.getTracks().forEach((traccia) => traccia.stop())
   sessione?.contesto.close()
@@ -20,13 +24,14 @@ function chiudiSessione(sessione) {
 /**
  * Apre e chiude il microfono.
  *
- * stato:    'fermo' | 'in attesa' (permesso richiesto) | 'attivo'
- * analyser: l'AnalyserNode da cui leggere i campioni, oppure null
+ * stato:     'fermo' | 'in attesa' (permesso richiesto) | 'attivo'
+ * messaggio: cosa dire all'utente se il microfono si è fermato da solo o non parte, oppure null
+ * analyser:  l'AnalyserNode da cui leggere i campioni, oppure null
  */
 export function useMicrofono() {
   // useState: valori che, quando cambiano, devono ridisegnare l'interfaccia
   const [stato, setStato] = useState('fermo')
-  const [errore, setErrore] = useState(null)
+  const [messaggio, setMessaggio] = useState(null)
   const [analyser, setAnalyser] = useState(null)
   const [diagnosi, setDiagnosi] = useState(null)
 
@@ -34,11 +39,11 @@ export function useMicrofono() {
   // Contiene le risorse aperte ora, oppure null se il microfono è fermo.
   const sessioneCorrente = useRef(null)
 
-  function ferma(messaggio = null) {
+  function ferma(motivo = null) {
     chiudiSessione(sessioneCorrente.current)
     sessioneCorrente.current = null
     setStato('fermo')
-    setErrore(messaggio)
+    setMessaggio(motivo)
     setAnalyser(null)
     setDiagnosi(null)
   }
@@ -48,11 +53,11 @@ export function useMicrofono() {
 
     // Senza HTTPS (o localhost) navigator.mediaDevices non esiste proprio
     if (!navigator.mediaDevices?.getUserMedia || !window.AudioContext) {
-      setErrore(messaggioErrore({ name: 'BrowserNonCompatibile' }))
+      setMessaggio(messaggioErrore({ name: 'BrowserNonCompatibile' }))
       return
     }
 
-    setErrore(null)
+    setMessaggio(null)
     setStato('in attesa')
 
     // L'AudioContext va creato qui, prima di ogni "await": iOS lo fa partire
@@ -73,6 +78,12 @@ export function useMicrofono() {
       }
       sessione.flusso = flusso
 
+      // L'utente può aver cambiato app mentre il permesso era ancora in attesa
+      if (document.hidden) {
+        ferma(IN_PAUSA)
+        return
+      }
+
       await sessione.contesto.resume() // non fa nulla se il contesto è già attivo
       if (annullata()) return
 
@@ -89,6 +100,13 @@ export function useMicrofono() {
       traccia.addEventListener('ended', () => {
         if (!annullata()) ferma('Il microfono si è scollegato. Premi "Avvia" per riprovare.')
       })
+
+      // Telefonata, app in secondo piano... Chiudiamo tutto invece di aspettare che l'audio
+      // torni: su iOS un contesto interrotto a volte non riparte. Una sessione nuova è più sicura.
+      sessione.smettiDiOsservare = osservaInterruzioni(
+        { pagina: document, contesto: sessione.contesto, traccia },
+        () => ferma(IN_PAUSA),
+      )
 
       setAnalyser(nodo)
       setDiagnosi({
@@ -111,5 +129,5 @@ export function useMicrofono() {
     }
   }, [])
 
-  return { stato, errore, analyser, diagnosi, avvia, ferma }
+  return { stato, messaggio, analyser, diagnosi, avvia, ferma }
 }

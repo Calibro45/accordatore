@@ -24,6 +24,7 @@ In arrivo: installazione come PWA e uso offline.
 2. Premi "Avvia" e suona una corda: in "Auto" l'app trova da sola quella più vicina.
 3. Gira la chiavetta seguendo "Tendi" o "Allenta". Quando compare la spunta verde, la corda è accordata.
 4. Se una corda è molto scordata, "Auto" può scambiarla per quella accanto: in quel caso tocca la corda che vuoi accordare.
+5. Se cambi app o arriva una telefonata, l'accordatore va in pausa e il microfono si spegne. Per riprendere premi "Avvia".
 
 ## Aggiungere un'accordatura
 
@@ -55,6 +56,7 @@ npm run dev     # apre il server di sviluppo su http://localhost:5173/tuneiq/
 | `src/index.css` | Lo stile |
 | `src/audio/useMicrofono.js` | Apre e chiude il microfono |
 | `src/audio/erroriMicrofono.js` | I messaggi di errore del microfono |
+| `src/audio/interruzioni.js` | Si accorge se una telefonata o un'altra app ferma il microfono |
 | `src/audio/usePitch.js` | Ricava la frequenza dai campioni audio |
 | `src/audio/filtro.js` | Le soglie per scartare il rumore e i cambiamenti invisibili |
 | `src/audio/mediana.js` | Il valore centrale di un gruppo di letture |

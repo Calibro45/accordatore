@@ -22,7 +22,7 @@ const TESTO_PULSANTE = {
 // Componente principale: mette insieme i pezzi dell'interfaccia.
 // La logica (audio, note, accordature) sta in file separati, non qui.
 function App() {
-  const { stato, errore, analyser: analyserMicrofono, diagnosi, avvia, ferma } = useMicrofono()
+  const { stato, messaggio, analyser: analyserMicrofono, diagnosi, avvia, ferma } = useMicrofono()
   const generatore = useGeneratore()
 
   // Ne è acceso al massimo uno. Da qui in poi non importa da dove arriva il suono.
@@ -81,7 +81,7 @@ function App() {
       </button>
 
       {stato === 'in attesa' && <p>Consenti l’uso del microfono per continuare.</p>}
-      {errore && <p role="alert">{errore}</p>}
+      {messaggio && <p role="alert">{messaggio}</p>}
       {analyser && <Lettura hz={hz} obiettivo={obiettivo} scarto={scarto} accordata={accordata} />}
       {analyser && <Onda analyser={analyser} />}
       {diagnosi && <Diagnosi dati={diagnosi} analyser={analyser} />}
