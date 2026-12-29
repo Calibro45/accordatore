@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { calcolaVolume } from '../audio/volume.js'
 
 // PROVVISORIO: mostra cosa ha applicato davvero il dispositivo e il volume che sente, per
 // controllarli anche su iPhone. Per toglierlo basta eliminare questo file e la sua riga in App.jsx.
@@ -6,13 +7,6 @@ import { useEffect, useState } from 'react'
 function descrivi(valore) {
   if (valore === undefined) return 'non dichiarato'
   return valore ? 'attivo' : 'spento'
-}
-
-// Volume RMS: si elevano i campioni al quadrato, se ne fa la media, poi la radice.
-// Il quadrato serve perché i campioni sono sia positivi sia negativi: la media semplice darebbe 0.
-function calcolaVolume(campioni) {
-  const somma = campioni.reduce((totale, campione) => totale + campione ** 2, 0)
-  return Math.sqrt(somma / campioni.length)
 }
 
 function Diagnosi({ dati, analyser }) {

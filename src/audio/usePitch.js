@@ -1,8 +1,10 @@
 import { PitchDetector } from 'pitchy'
 import { useEffect, useState } from 'react'
+import { creaCorrettoreOttava } from './correttoreOttava.js'
 import { cambiaAbbastanza, letturaValida, VOLUME_MINIMO } from './filtro.js'
 import { creaControlloFerma } from './notaFerma.js'
 import { creaStabilizzatore } from './stabilizzatore.js'
+import { calcolaVolume } from './volume.js'
 
 // Fuori dal componente, così è sempre lo stesso oggetto
 const NESSUNA_NOTA = { hz: null, ferma: false }
@@ -24,6 +26,7 @@ export function usePitch(analyser) {
     const rilevatore = PitchDetector.forFloat32Array(analyser.fftSize)
     rilevatore.minVolumeAbsolute = VOLUME_MINIMO // sotto, pitchy risponde 0 Hz e chiarezza 0
     const campioni = new Float32Array(analyser.fftSize)
+    const correggiOttava = creaCorrettoreOttava()
     const stabilizza = creaStabilizzatore()
     const controllaFerma = creaControlloFerma()
     // Va letto dal dispositivo: con un valore sbagliato tutte le note sarebbero sbagliate
@@ -36,7 +39,8 @@ export function usePitch(analyser) {
       analyser.getFloatTimeDomainData(campioni)
       const [frequenza, chiarezza] = rilevatore.findPitch(campioni, sampleRate)
       const siSente = letturaValida(frequenza, chiarezza)
-      const hz = stabilizza(siSente ? frequenza : null, ora)
+      const letta = correggiOttava(siSente ? frequenza : null, calcolaVolume(campioni), ora)
+      const hz = stabilizza(letta, ora)
       // hz può essere una nota trattenuta sullo schermo: qui contano solo quelle che suonano davvero
       const ferma = controllaFerma(siSente ? hz : null, ora)
 
