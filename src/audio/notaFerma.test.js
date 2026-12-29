@@ -32,6 +32,11 @@ describe('creaControlloFerma', () => {
     expect(suona({ inizio: 0, fine: 1000, da: 4, a: -4 })).not.toContain(true)
   })
 
+  it('non si fa ingannare nemmeno se la nota scende piano', () => {
+    // Il MI basso, dopo la prima discesa veloce, cala ancora di circa 3 cent al secondo
+    expect(suona({ inizio: 0, fine: 2000, da: 1, a: -5 })).not.toContain(true)
+  })
+
   it('una nota trattenuta non diventa ferma da sola', () => {
     suona({ inizio: 0, fine: 300, da: 0 })
     expect(controllaFerma(null, 600)).toBe(false)
@@ -57,7 +62,7 @@ describe('creaControlloFerma', () => {
 
   it('sopporta un piccolo tremolio, ma non un vero movimento', () => {
     suona({ inizio: 0, fine: 500, da: 0 })
-    expect(controllaFerma(la(1), 520)).toBe(true)
-    expect(controllaFerma(la(3), 540)).toBe(false)
+    expect(controllaFerma(la(0.5), 520)).toBe(true)
+    expect(controllaFerma(la(2), 540)).toBe(false)
   })
 })

@@ -8,8 +8,9 @@ import { cent } from '../musica/note.js'
 // Per quanti millisecondi la nota deve restare ferma
 const DURATA = 500
 
-// Di quanti cent può spostarsi in quel tempo ed essere ancora considerata ferma
-const MOVIMENTO_MASSIMO = 2
+// Di quanti cent può spostarsi in quel tempo ed essere ancora considerata ferma.
+// Provato su iPhone: con 2 la 6ª corda risultava ferma mentre scendeva ancora, piano.
+const MOVIMENTO_MASSIMO = 1
 
 // Una lettura mancata ogni tanto è normale. Oltre questi millisecondi il suono si è interrotto.
 const PAUSA_MASSIMA = 100
