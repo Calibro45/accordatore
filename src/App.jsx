@@ -4,10 +4,10 @@ import { useGeneratore } from './audio/useGeneratore.js'
 import { useMicrofono } from './audio/useMicrofono.js'
 import { usePitch } from './audio/usePitch.js'
 import Comandi from './componenti/Comandi.jsx'
-import Corde from './componenti/Corde.jsx'
 import Diagnosi from './componenti/Diagnosi.jsx'
 import Lettura from './componenti/Lettura.jsx'
 import Onda from './componenti/Onda.jsx'
+import Paletta from './componenti/Paletta.jsx'
 import PannelloGeneratore from './componenti/PannelloGeneratore.jsx'
 import SelettoreAccordatura from './componenti/SelettoreAccordatura.jsx'
 import SelettoreStrumento from './componenti/SelettoreStrumento.jsx'
@@ -112,8 +112,10 @@ function App() {
         {/* La fascia c'è sempre, anche vuota: così premendo "Avvia" la pagina non salta */}
         <div className="fascia">{analyser && <Onda analyser={analyser} />}</div>
 
-        {!cromatica && (
-          <Corde
+        {/* Un riquadro solo, perché "Auto" e "Suono" stanno ai lati del manico */}
+        <div className="strumento">
+          <Paletta
+            strumento={preferenze.strumento}
             note={note}
             scelta={cordaScelta}
             // Senza suono nessuna corda va colorata, nemmeno quella scelta a mano
@@ -121,15 +123,14 @@ function App() {
             accordata={accordata}
             onScegli={setCordaScelta}
           />
-        )}
-
-        <Comandi
-          cromatica={cromatica}
-          auto={cordaScelta === null}
-          onAuto={() => setCordaScelta(null)}
-          suono={preferenze.suono}
-          onSuono={(suono) => cambiaPreferenze({ ...preferenze, suono })}
-        />
+          <Comandi
+            cromatica={cromatica}
+            auto={cordaScelta === null}
+            onAuto={() => setCordaScelta(null)}
+            suono={preferenze.suono}
+            onSuono={(suono) => cambiaPreferenze({ ...preferenze, suono })}
+          />
+        </div>
 
         {messaggio && (
           <p className="messaggio" role="alert">

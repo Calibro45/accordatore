@@ -24,8 +24,8 @@ In arrivo: installazione come PWA e uso offline.
 2. Premi "Avvia" e suona una corda: in "Auto" l'app trova da sola quella più vicina.
 3. Gira la chiavetta seguendo "Tendi" o "Allenta". Quando compare la spunta verde e senti il bip, la corda è accordata. Il bip suona una volta sola per corda e si può spegnere.
 4. Suona una corda alla volta, fermando le altre con la mano: se ne vibrano più insieme, l'app non riconosce la nota.
-5. Se una corda è molto scordata, "Auto" può scambiarla per quella accanto: in quel caso tocca la corda che vuoi accordare.
-6. Con il basso tieni il telefono vicino all'amplificatore, a 20-30 cm: più lontano, in certi punti della stanza le note gravi quasi spariscono e "Auto" può indicare la corda sbagliata. Se succede, avvicinati oppure tocca la corda.
+5. Se una corda è molto scordata, "Auto" può scambiarla per quella accanto: in quel caso tocca la chiavetta della corda che vuoi accordare. Per tornare indietro tocca "Auto".
+6. Con il basso tieni il telefono vicino all'amplificatore, a 20-30 cm: più lontano, in certi punti della stanza le note gravi quasi spariscono e "Auto" può indicare la corda sbagliata. Se succede, avvicinati oppure tocca la chiavetta della corda.
 7. Per accordare liberamente scegli "Cromatica": l'app segue la nota più vicina a quella che suoni, senza corde né trasposizione. Guarda anche il nome della nota: una corda molto scordata viene guidata verso una nota diversa da quella che vuoi. Con lo strumento "Basso" si può accordare così anche il SI grave di un basso a 5 corde.
 8. Se cambi app o arriva una telefonata, l'accordatore va in pausa e il microfono si spegne. Per riprendere premi "Avvia".
 
@@ -78,6 +78,7 @@ Per vedere i dati tecnici del microfono (frequenza, filtri applicati e volume) b
 | `src/musica/strumenti.js` | L'elenco degli strumenti, con le accordature e i limiti di lettura di ognuno |
 | `src/musica/corde.js` | Trasposizione, nota da raggiungere, "tendi" o "allenta" |
 | `src/preferenze.js` | Salva e rilegge le scelte dell'utente |
+| `src/componenti/disegniPaletta.js` | Le misure della paletta di ogni strumento |
 | `src/componenti/` | I pezzi dell'interfaccia, come il disegno dell'onda |
 | `src/**/*.test.js` | I test, accanto al file che controllano |
 | `.github/workflows/deploy.yml` | Controlli e pubblicazione automatica |

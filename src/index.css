@@ -10,6 +10,15 @@
   --verde: #5fd38d; /* corda intonata e pulsante "Avvia" */
   --verde-scuro: #2b4a3a; /* la scelta dell'utente */
   --ambra: #f4b24a; /* nota fuori posto */
+
+  /* I materiali della paletta */
+  --legno-chiaro: #6b4632;
+  --legno-scuro: #432b20;
+  --legno-bordo: #8a5f46;
+  --osso: #e8e1d1; /* capotasto e nome dell'app */
+  --metallo: #c9ced6;
+  --metallo-scuro: #7b828c;
+  --corda: #b9a58f; /* corda a riposo */
 }
 
 :root {
@@ -78,7 +87,7 @@ select:focus-visible {
   outline-offset: 2px;
 }
 
-/* La scelta dell'utente: "Auto", "Suono" oppure una corda */
+/* La scelta dell'utente: "Auto" e "Suono" */
 [aria-pressed='true'] {
   border-color: var(--verde);
   background: var(--verde-scuro);
@@ -200,58 +209,153 @@ select:focus-visible {
   color: var(--verde); /* Onda.jsx disegna la linea con questo colore */
 }
 
-/* ---- Le corde ---- */
+/* ---- La paletta ---- */
 
-.corde {
-  display: grid;
-  /* Colonne uguali, una per corda. Il numero arriva da Corde.jsx */
-  grid-template-columns: repeat(var(--numero-corde), 1fr);
-  gap: 0.4rem;
+.strumento {
+  position: relative; /* la paletta e i comandi si posizionano rispetto a questo riquadro */
+  flex: 1; /* prende tutto lo spazio che avanza */
+  /* Sotto questa misura le chiavette sarebbero troppo piccole: piuttosto la pagina scorre */
+  min-height: 19rem;
+  max-height: min(25.25rem, 100vw);
+  /* Spinge in basso paletta e pulsante "Avvia" se lo schermo è più alto del necessario */
+  margin: auto -1rem 0;
 }
 
-.corde button {
-  min-height: 4.5rem;
-  padding: 0;
-  font-size: 1.15rem;
+.paletta {
+  /* Largo e alto con la stessa proporzione del foglio di disegniPaletta.js, e centrato */
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  aspect-ratio: 402 / 404;
+  margin: 0 auto;
 }
 
-.corde small {
+.paletta svg {
   display: block;
-  font-size: 0.85rem;
-  font-weight: 400;
-  color: var(--testo-tenue);
+  width: 100%;
+  height: 100%;
 }
 
-/* La corda che si sta accordando */
-.corde .attuale {
+.legno {
+  stroke: var(--legno-bordo);
+  stroke-width: 2;
+}
+
+.legno-chiaro {
+  stop-color: var(--legno-chiaro);
+}
+
+.legno-scuro {
+  stop-color: var(--legno-scuro);
+}
+
+.scritta {
+  fill: var(--osso);
+  font-size: 18px; /* sul foglio, non sullo schermo: si rimpicciolisce con il disegno */
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.capotasto {
+  fill: var(--osso);
+}
+
+.gambo {
+  stroke: var(--metallo-scuro);
+  stroke-width: 7;
+}
+
+.piolo {
+  fill: var(--metallo-scuro);
+}
+
+.piolo-centro {
+  fill: var(--metallo);
+}
+
+.piolo-taglio {
+  stroke: var(--metallo-scuro);
+  stroke-width: 2.5;
+}
+
+.corda {
+  fill: none; /* senza, il browser riempirebbe di nero la forma */
+  stroke: var(--corda);
+  stroke-linejoin: round;
+}
+
+/* Nel CSS lo spessore vince su quello scritto in Paletta.jsx: la corda in uso si vede meglio */
+.corda.attuale {
+  stroke: var(--ambra);
+  stroke-width: 6;
+}
+
+.corda.accordata {
+  stroke: var(--verde);
+  stroke-width: 6;
+}
+
+.chiavetta {
+  position: absolute;
+  width: 17%;
+  /* Segue il disegno, ma non scende sotto i 44px: la misura comoda per un dito */
+  height: max(2.75rem, 14.4%);
+  min-height: 0; /* annulla quello di tutti i pulsanti */
+  padding: 0;
+  /* "top" indica il centro della chiavetta e non il bordo: la spostiamo in su di metà altezza */
+  transform: translateY(-50%);
+  border: 2px solid var(--bordo);
+  border-radius: 1.1rem;
+  background: var(--superficie);
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.chiavetta.sinistra {
+  left: 3.5%;
+}
+
+.chiavetta.destra {
+  right: 3.5%;
+}
+
+/* La scelta dell'utente. Va ripetuta qui perché .chiavetta, che viene dopo la regola generale
+   e ha la stessa importanza, la coprirebbe */
+.chiavetta[aria-pressed='true'] {
+  border-color: var(--verde);
+  background: var(--verde-scuro);
+}
+
+/* La corda che si sta accordando. Queste due regole devono stare dopo quella sopra:
+   hanno la stessa importanza, quindi vince l'ultima */
+.chiavetta.attuale {
   border-color: var(--ambra);
   background: var(--ambra);
   color: var(--sfondo);
 }
 
-/* La corda accordata. Vince su [aria-pressed='true'] perché ha due classi contro un solo
-   attributo: il verde si vede anche sulla corda scelta a mano */
-.corde .accordata {
+/* La corda accordata */
+.chiavetta.accordata {
   border-color: var(--verde);
   background: var(--verde);
   color: var(--sfondo);
 }
 
-.corde .attuale small,
-.corde .accordata small {
-  color: inherit;
-}
-
-/* ---- I comandi in basso ---- */
+/* ---- I comandi ai lati del manico ---- */
 
 .comandi {
+  position: absolute;
+  right: 1rem;
+  bottom: 0;
+  left: 1rem;
   display: flex;
   justify-content: space-between;
-  /* Occupa lo spazio libero sopra: i comandi restano in basso, vicino al pollice */
-  margin-top: auto;
+  /* Questa riga copre il manico: lascia passare i tocchi, tranne che sui suoi pulsanti */
+  pointer-events: none;
 }
 
 .comandi button {
+  pointer-events: auto;
   min-width: 7.25rem;
   border-radius: 1.5rem;
 }
@@ -286,6 +390,34 @@ select:focus-visible {
 .avvia.acceso {
   background: var(--superficie);
   color: var(--testo);
+}
+
+/* ---- Schermi bassi ---- */
+
+/* In Safari le barre tolgono altezza. Qui si stringono nota e fascia, così la paletta
+   resta abbastanza grande e "Avvia" si vede senza scorrere */
+@media (max-height: 50rem) {
+  main {
+    gap: 0.5rem;
+    padding-block: 0.75rem;
+  }
+
+  .lettura {
+    height: 6.5rem;
+  }
+
+  .lettura .nota {
+    width: 8.75rem;
+    font-size: 7rem;
+  }
+
+  .dettagli {
+    font-size: 2.3rem;
+  }
+
+  .fascia {
+    height: 5rem;
+  }
 }
 
 /* ---- Solo per le prove ---- */
