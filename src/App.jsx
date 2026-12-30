@@ -48,8 +48,8 @@ function App() {
     setCordaScelta(null)
   }
 
-  const { hzMinimi } = STRUMENTI.find(({ id }) => id === preferenze.strumento)
-  const { hz, ferma: notaFerma, ignoraPer } = usePitch(analyser, hzMinimi)
+  const strumento = STRUMENTI.find(({ id }) => id === preferenze.strumento)
+  const { hz, ferma: notaFerma, ignoraPer } = usePitch(analyser, strumento)
 
   // Il resto si calcola da ciò che abbiamo già, quindi non serve altro stato
   const accordatura = ACCORDATURE.find(({ id }) => id === preferenze.accordatura)

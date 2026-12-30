@@ -1,7 +1,7 @@
-import { PitchDetector } from 'pitchy'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { creaCorrettoreOttava } from './correttoreOttava.js'
-import { cambiaAbbastanza, letturaValida, VOLUME_MINIMO } from './filtro.js'
+import { creaRilevatore } from './creaRilevatore.js'
+import { cambiaAbbastanza, letturaValida } from './filtro.js'
 import { creaControlloFerma } from './notaFerma.js'
 import { creaStabilizzatore } from './stabilizzatore.js'
 import { calcolaVolume } from './volume.js'
@@ -10,7 +10,7 @@ import { calcolaVolume } from './volume.js'
 const NESSUNA_NOTA = { hz: null, ferma: false }
 
 /**
- * Legge di continuo un AnalyserNode, scartando le frequenze sotto hzMinimi.
+ * Legge di continuo un AnalyserNode, con i limiti dello strumento scelto (vedi strumenti.js).
  * Restituisce { hz, ferma, ignoraPer }:
  *
  * hz:    la frequenza della nota, già stabilizzata, oppure null se non c'è una nota riconoscibile
@@ -18,7 +18,7 @@ const NESSUNA_NOTA = { hz: null, ferma: false }
  * ignoraPer: funzione che sospende le letture per un certo numero di millisecondi. Serve quando
  *            è l'app a fare rumore. Intanto resta visibile l'ultima nota.
  */
-export function usePitch(analyser, hzMinimi) {
+export function usePitch(analyser, { hzMinimi, sogliaPicco }) {
   const [lettura, setLettura] = useState(NESSUNA_NOTA)
   const ignoraFino = useRef(0) // l'ora, in millisecondi, in cui si ricomincia a leggere
 
@@ -34,8 +34,7 @@ export function usePitch(analyser, hzMinimi) {
 
     // Creati una volta sola e riutilizzati a ogni lettura: rifarli 60 volte
     // al secondo riempirebbe la memoria per niente.
-    const rilevatore = PitchDetector.forFloat32Array(analyser.fftSize)
-    rilevatore.minVolumeAbsolute = VOLUME_MINIMO // sotto, pitchy risponde 0 Hz e chiarezza 0
+    const rilevatore = creaRilevatore(analyser.fftSize, sogliaPicco)
     const campioni = new Float32Array(analyser.fftSize)
     const correggiOttava = creaCorrettoreOttava()
     const stabilizza = creaStabilizzatore()
@@ -73,8 +72,8 @@ export function usePitch(analyser, hzMinimi) {
       cancelAnimationFrame(idFotogramma)
       setLettura(NESSUNA_NOTA) // altrimenti dopo "Ferma" resterebbe l'ultima nota
     }
-    // Cambiando strumento cambia il limite: si ricomincia da capo, senza letture ricordate
-  }, [analyser, hzMinimi])
+    // Cambiando strumento cambiano i limiti: si ricomincia da capo, senza letture ricordate
+  }, [analyser, hzMinimi, sogliaPicco])
 
   return { ...lettura, ignoraPer }
 }

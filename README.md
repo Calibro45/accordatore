@@ -4,7 +4,7 @@ Accordatore cromatico per chitarra e basso che gira nel browser, pensato per l'i
 
 **Indirizzo:** https://calibro45.github.io/tuneiq/
 
-**Stato:** in sviluppo. Si scelgono lo strumento e l'accordatura, oppure la modalità cromatica per accordare su qualsiasi nota, e l'app dice se tendere o allentare la corda, e di quanto. Quando la corda è a posto e la nota è ferma, la lettura diventa verde e si sente un bip. Il basso a 4 corde è stato provato solo con suoni creati al computer, non ancora con uno strumento vero.
+**Stato:** in sviluppo. Si scelgono lo strumento e l'accordatura, oppure la modalità cromatica per accordare su qualsiasi nota, e l'app dice se tendere o allentare la corda, e di quanto. Quando la corda è a posto e la nota è ferma, la lettura diventa verde e si sente un bip. Il basso a 4 corde è stato provato con suoni creati al computer e con una registrazione, non ancora dal vivo.
 
 ## Tecnologie
 
@@ -60,6 +60,7 @@ npm run dev     # apre il server di sviluppo su http://localhost:5173/tuneiq/
 | `src/audio/erroriMicrofono.js` | I messaggi di errore del microfono |
 | `src/audio/interruzioni.js` | Si accorge se una telefonata o un'altra app ferma il microfono |
 | `src/audio/usePitch.js` | Ricava la frequenza dai campioni audio |
+| `src/audio/creaRilevatore.js` | Prepara la libreria che riconosce la frequenza |
 | `src/audio/filtro.js` | Le soglie per scartare il rumore e i cambiamenti invisibili |
 | `src/audio/mediana.js` | Il valore centrale di un gruppo di letture |
 | `src/audio/stabilizzatore.js` | Rende ferma la lettura e la mantiene per un secondo |
@@ -71,7 +72,7 @@ npm run dev     # apre il server di sviluppo su http://localhost:5173/tuneiq/
 | `src/audio/useGeneratore.js` | Un suono di prova, solo per lo sviluppo |
 | `src/musica/note.js` | Le formule: da frequenza a nota e cent |
 | `src/musica/accordature.js` | L'elenco delle accordature |
-| `src/musica/strumenti.js` | L'elenco degli strumenti, con le accordature e la nota più grave di ognuno |
+| `src/musica/strumenti.js` | L'elenco degli strumenti, con le accordature e i limiti di lettura di ognuno |
 | `src/musica/corde.js` | Trasposizione, nota da raggiungere, "tendi" o "allenta" |
 | `src/preferenze.js` | Salva e rilegge le scelte dell'utente |
 | `src/componenti/` | I pezzi dell'interfaccia, come il disegno dell'onda |
