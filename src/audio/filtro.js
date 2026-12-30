@@ -7,7 +7,7 @@ import { cent } from '../musica/note.js'
 const CHIAREZZA_MINIMA = 0.9
 
 // Il limite minimo invece dipende dallo strumento: vedi hzMinimi in strumenti.js
-const HZ_MASSIMI = 1000
+export const HZ_MASSIMI = 1000
 
 // Sotto questo volume è rumore di fondo. È un valore RMS, cioè la forza media del suono
 // nella finestra che stiamo guardando: 0 è il silenzio, 1 il massimo.

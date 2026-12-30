@@ -4,7 +4,7 @@ Accordatore cromatico per chitarra e basso che gira nel browser, pensato per l'i
 
 **Indirizzo:** https://calibro45.github.io/tuneiq/
 
-**Stato:** in sviluppo. Si scelgono lo strumento e l'accordatura, oppure la modalità cromatica per accordare su qualsiasi nota, e l'app dice se tendere o allentare la corda, e di quanto. Quando la corda è a posto e la nota è ferma, la lettura diventa verde e si sente un bip. Il basso a 4 corde è stato provato con suoni creati al computer e con una registrazione, non ancora dal vivo.
+**Stato:** in sviluppo. Si scelgono lo strumento e l'accordatura, oppure la modalità cromatica per accordare su qualsiasi nota, e l'app dice se tendere o allentare la corda, e di quanto. Quando la corda è a posto e la nota è ferma, la lettura diventa verde e si sente un breve accordo. Il basso a 4 corde è stato provato con suoni creati al computer e con una registrazione, non ancora dal vivo.
 
 ## Tecnologie
 
@@ -22,7 +22,7 @@ In arrivo: installazione come PWA e uso offline.
 
 1. Scegli lo strumento, l'accordatura e, se serve, la trasposizione ("−½ tono" è mezzo tono sotto, "−1 tono" un tono sotto). L'app li ricorda.
 2. Premi "Avvia" e suona una corda: in "Auto" l'app trova da sola quella più vicina.
-3. Gira la chiavetta seguendo "Tendi" o "Allenta". Quando compare la spunta verde e senti il bip, la corda è accordata. Il bip suona una volta sola per corda e si può spegnere.
+3. Gira la chiavetta seguendo "Tendi" o "Allenta". Quando compare la spunta verde e senti l'accordo, la corda è accordata. Il suono parte una volta sola per corda e si può spegnere.
 4. Suona una corda alla volta, fermando le altre con la mano: se ne vibrano più insieme, l'app non riconosce la nota.
 5. Se una corda è molto scordata, "Auto" può scambiarla per quella accanto: in quel caso tocca la chiavetta della corda che vuoi accordare. Per tornare indietro tocca "Auto".
 6. Con il basso tieni il telefono vicino all'amplificatore, a 20-30 cm: più lontano, in certi punti della stanza le note gravi quasi spariscono e "Auto" può indicare la corda sbagliata. Se succede, avvicinati oppure tocca la chiavetta della corda.
@@ -70,8 +70,8 @@ Per vedere i dati tecnici del microfono (frequenza, filtri applicati e volume) b
 | `src/audio/correttoreOttava.js` | Corregge i salti di ottava e di armonica mentre una corda si spegne |
 | `src/audio/volume.js` | Misura quanto è forte il suono |
 | `src/audio/notaFerma.js` | Dice se la nota si è assestata o si sta ancora muovendo |
-| `src/audio/bip.js` | Il suono di "corda intonata" |
-| `src/audio/useBip.js` | Decide quando farlo sentire |
+| `src/audio/segnale.js` | Il suono di "corda intonata", creato dal browser |
+| `src/audio/useSegnale.js` | Decide quando farlo sentire |
 | `src/audio/useGeneratore.js` | Un suono di prova, solo per lo sviluppo |
 | `src/musica/note.js` | Le formule: da frequenza a nota e cent |
 | `src/musica/accordature.js` | L'elenco delle accordature |

@@ -1,8 +1,8 @@
 import { useState } from 'react'
-import { useBip } from './audio/useBip.js'
 import { useGeneratore } from './audio/useGeneratore.js'
 import { useMicrofono } from './audio/useMicrofono.js'
 import { usePitch } from './audio/usePitch.js'
+import { useSegnale } from './audio/useSegnale.js'
 import Comandi from './componenti/Comandi.jsx'
 import Diagnosi from './componenti/Diagnosi.jsx'
 import Lettura from './componenti/Lettura.jsx'
@@ -85,7 +85,7 @@ function App() {
   if (nuovoVerde !== verde) setVerde(nuovoVerde)
   const accordata = nuovoVerde !== null
 
-  useBip({ analyser, verde: nuovoVerde, acceso: preferenze.suono, ignoraPer })
+  useSegnale({ analyser, verde: nuovoVerde, acceso: preferenze.suono, ignoraPer })
 
   return (
     <>

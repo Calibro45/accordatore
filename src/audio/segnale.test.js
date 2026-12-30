@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { deveSuonare } from './bip.js'
+import { deveSuonare, NOTE_ACCORDO } from './segnale.js'
+import { HZ_MASSIMI } from './filtro.js'
 
 describe('deveSuonare', () => {
   it('tace finché nessuna corda è accordata', () => {
@@ -17,5 +18,13 @@ describe('deveSuonare', () => {
 
   it('suona di nuovo quando si accorda un’altra corda', () => {
     expect(deveSuonare(45, 40)).toBe(true)
+  })
+})
+
+describe('NOTE_ACCORDO', () => {
+  it('ha solo note più acute di HZ_MASSIMI', () => {
+    NOTE_ACCORDO.forEach((hz) => {
+      expect(hz).toBeGreaterThan(HZ_MASSIMI)
+    })
   })
 })
