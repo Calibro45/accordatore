@@ -1,27 +1,43 @@
 import { describe, expect, it } from 'vitest'
 import { cambiaAbbastanza, letturaValida } from './filtro.js'
 
+// I limiti dei due strumenti, scritti in strumenti.js
+const CHITARRA = 50
+const BASSO = 28
+
 describe('letturaValida', () => {
   it('accetta una corda che suona bene', () => {
-    expect(letturaValida(82.41, 0.98)).toBe(true)
+    expect(letturaValida(82.41, 0.98, CHITARRA)).toBe(true)
   })
 
-  it('accetta la nota più grave prevista, A#1', () => {
-    expect(letturaValida(58.27, 0.95)).toBe(true)
+  it('accetta la nota più grave della chitarra, A#1', () => {
+    expect(letturaValida(58.27, 0.95, CHITARRA)).toBe(true)
   })
 
   it('scarta un suono poco chiaro', () => {
-    expect(letturaValida(82.41, 0.5)).toBe(false)
+    expect(letturaValida(82.41, 0.5, CHITARRA)).toBe(false)
   })
 
   it('scarta le frequenze fuori dalla chitarra', () => {
-    expect(letturaValida(30, 0.98)).toBe(false)
-    expect(letturaValida(3000, 0.98)).toBe(false)
+    expect(letturaValida(30, 0.98, CHITARRA)).toBe(false)
+    expect(letturaValida(3000, 0.98, CHITARRA)).toBe(false)
+  })
+
+  it('accetta il MI grave solo sul basso', () => {
+    // Sulla chitarra 41,2 Hz è un errore: il MI basso letto un'ottava sotto
+    expect(letturaValida(41.2, 0.98, BASSO)).toBe(true)
+    expect(letturaValida(41.2, 0.98, CHITARRA)).toBe(false)
+  })
+
+  it('accetta il SI grave solo sul basso', () => {
+    // Sulla chitarra 30,87 Hz è un errore: il SI basso letto un'ottava sotto
+    expect(letturaValida(30.87, 0.98, BASSO)).toBe(true)
+    expect(letturaValida(30.87, 0.98, CHITARRA)).toBe(false)
   })
 
   it('scarta il silenzio', () => {
     // Quando non trova nulla, pitchy restituisce 0 Hz con chiarezza 0
-    expect(letturaValida(0, 0)).toBe(false)
+    expect(letturaValida(0, 0, BASSO)).toBe(false)
   })
 })
 

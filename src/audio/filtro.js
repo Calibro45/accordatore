@@ -6,8 +6,7 @@ import { cent } from '../musica/note.js'
 // una corda che suona è vicina a 1, un fruscio è molto più in basso.
 const CHIAREZZA_MINIMA = 0.9
 
-// La nota più grave che ci serve è A#1 (58,3 Hz): partiamo un po' sotto.
-const HZ_MINIMI = 50
+// Il limite minimo invece dipende dallo strumento: vedi hzMinimi in strumenti.js
 const HZ_MASSIMI = 1000
 
 // Sotto questo volume è rumore di fondo. È un valore RMS, cioè la forza media del suono
@@ -18,8 +17,8 @@ export const VOLUME_MINIMO = 0.00015
 // Sullo schermo i cent sono numeri interi: spostamenti più piccoli non si vedrebbero
 const CENT_VISIBILI = 0.5
 
-export function letturaValida(hz, chiarezza) {
-  return chiarezza >= CHIAREZZA_MINIMA && hz >= HZ_MINIMI && hz <= HZ_MASSIMI
+export function letturaValida(hz, chiarezza, hzMinimi) {
+  return chiarezza >= CHIAREZZA_MINIMA && hz >= hzMinimi && hz <= HZ_MASSIMI
 }
 
 // Dice se passare da una frequenza all'altra cambia qualcosa per chi guarda.

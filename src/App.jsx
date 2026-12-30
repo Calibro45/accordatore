@@ -14,6 +14,7 @@ import SelettoreStrumento from './componenti/SelettoreStrumento.jsx'
 import { ACCORDATURE } from './musica/accordature.js'
 import { notaAccordata, trasponi, trovaObiettivo } from './musica/corde.js'
 import { cent, frequenza } from './musica/note.js'
+import { STRUMENTI } from './musica/strumenti.js'
 import { cambiaStrumento, leggiPreferenze, salvaPreferenze } from './preferenze.js'
 
 const TESTO_PULSANTE = {
@@ -30,7 +31,6 @@ function App() {
 
   // Ne è acceso al massimo uno. Da qui in poi non importa da dove arriva il suono.
   const analyser = analyserMicrofono ?? generatore.analyser
-  const { hz, ferma: notaFerma, ignoraPer } = usePitch(analyser)
 
   // Passiamo la funzione senza chiamarla: React la esegue solo alla prima apertura
   const [preferenze, setPreferenze] = useState(leggiPreferenze)
@@ -47,6 +47,9 @@ function App() {
     // Si torna in automatico: la 6ª corda della chitarra, per esempio, sul basso non esiste
     setCordaScelta(null)
   }
+
+  const { hzMinimi } = STRUMENTI.find(({ id }) => id === preferenze.strumento)
+  const { hz, ferma: notaFerma, ignoraPer } = usePitch(analyser, hzMinimi)
 
   // Il resto si calcola da ciò che abbiamo già, quindi non serve altro stato
   const accordatura = ACCORDATURE.find(({ id }) => id === preferenze.accordatura)

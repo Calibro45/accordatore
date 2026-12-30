@@ -10,14 +10,15 @@ import { calcolaVolume } from './volume.js'
 const NESSUNA_NOTA = { hz: null, ferma: false }
 
 /**
- * Legge di continuo un AnalyserNode e restituisce { hz, ferma, ignoraPer }:
+ * Legge di continuo un AnalyserNode, scartando le frequenze sotto hzMinimi.
+ * Restituisce { hz, ferma, ignoraPer }:
  *
  * hz:    la frequenza della nota, già stabilizzata, oppure null se non c'è una nota riconoscibile
  * ferma: true se la nota si è assestata, false se si sta ancora muovendo
  * ignoraPer: funzione che sospende le letture per un certo numero di millisecondi. Serve quando
  *            è l'app a fare rumore. Intanto resta visibile l'ultima nota.
  */
-export function usePitch(analyser) {
+export function usePitch(analyser, hzMinimi) {
   const [lettura, setLettura] = useState(NESSUNA_NOTA)
   const ignoraFino = useRef(0) // l'ora, in millisecondi, in cui si ricomincia a leggere
 
@@ -53,7 +54,7 @@ export function usePitch(analyser) {
 
       analyser.getFloatTimeDomainData(campioni)
       const [frequenza, chiarezza] = rilevatore.findPitch(campioni, sampleRate)
-      const siSente = letturaValida(frequenza, chiarezza)
+      const siSente = letturaValida(frequenza, chiarezza, hzMinimi)
       const letta = correggiOttava(siSente ? frequenza : null, calcolaVolume(campioni), ora)
       const hz = stabilizza(letta, ora)
       // hz può essere una nota trattenuta sullo schermo: qui contano solo quelle che suonano davvero
@@ -72,7 +73,8 @@ export function usePitch(analyser) {
       cancelAnimationFrame(idFotogramma)
       setLettura(NESSUNA_NOTA) // altrimenti dopo "Ferma" resterebbe l'ultima nota
     }
-  }, [analyser])
+    // Cambiando strumento cambia il limite: si ricomincia da capo, senza letture ricordate
+  }, [analyser, hzMinimi])
 
   return { ...lettura, ignoraPer }
 }

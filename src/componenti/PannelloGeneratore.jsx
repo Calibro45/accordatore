@@ -1,7 +1,8 @@
 import { nomeNota } from '../musica/note.js'
 
-// Le sei corde standard, più la nota più grave prevista (A#1) e il LA a 440 Hz
-const NOTE_DI_PROVA = [34, 40, 45, 50, 55, 59, 64, 69]
+// Le corde del basso (con il SI grave dei 5 corde e il RE del Drop D), le sei della chitarra,
+// la nota più grave prevista sulla chitarra (A#1) e il LA a 440 Hz
+const NOTE_DI_PROVA = [23, 26, 28, 33, 34, 38, 40, 43, 45, 50, 55, 59, 64, 69]
 
 // Comandi del generatore di prova. App.jsx lo mostra solo in sviluppo.
 function PannelloGeneratore({ generatore, disabilitato }) {
