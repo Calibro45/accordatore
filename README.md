@@ -20,7 +20,7 @@ In arrivo: installazione come PWA e uso offline.
 
 ## Come si usa
 
-1. Scegli lo strumento, l'accordatura e, se serve, la trasposizione (mezzo tono o un tono sotto). L'app li ricorda.
+1. Scegli lo strumento, l'accordatura e, se serve, la trasposizione ("−½ tono" è mezzo tono sotto, "−1 tono" un tono sotto). L'app li ricorda.
 2. Premi "Avvia" e suona una corda: in "Auto" l'app trova da sola quella più vicina.
 3. Gira la chiavetta seguendo "Tendi" o "Allenta". Quando compare la spunta verde e senti il bip, la corda è accordata. Il bip suona una volta sola per corda e si può spegnere.
 4. Suona una corda alla volta, fermando le altre con la mano: se ne vibrano più insieme, l'app non riconosce la nota.
@@ -48,6 +48,8 @@ npm run dev     # apre il server di sviluppo su http://localhost:5173/tuneiq/
 | `npm run lint` | Cerca errori e cattive pratiche |
 | `npm run build` | Crea la versione di produzione in `dist/` |
 | `npm run preview` | Prova in locale la versione di produzione |
+
+Per vedere i dati tecnici del microfono (frequenza, filtri applicati e volume) basta aprire l'indirizzo con `?diagnosi` in fondo e premere "Avvia".
 
 ## Dove si trovano le cose
 

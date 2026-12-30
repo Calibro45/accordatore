@@ -4,10 +4,12 @@ import { accordatureDi } from '../musica/strumenti.js'
 // I due menu: quale accordatura e quanto abbassarla.
 // Non conserva la scelta: la riceve da App.jsx e avvisa con onCambia quando cambia.
 function SelettoreAccordatura({ preferenze, cromatica, onCambia }) {
+  // <>...</> raggruppa i due menu senza aggiungere un div: così stanno nella stessa riga
+  // di quello dello strumento, che App.jsx mette accanto a questi
   return (
-    <div className="selettore">
-      <label>
-        Accordatura
+    <>
+      <label className="menu">
+        <span className="nascosto">Accordatura</span>
         <select
           value={preferenze.accordatura}
           onChange={(evento) => onCambia({ ...preferenze, accordatura: evento.target.value })}
@@ -22,8 +24,8 @@ function SelettoreAccordatura({ preferenze, cromatica, onCambia }) {
       </label>
 
       {!cromatica && (
-        <label>
-          Trasposizione
+        <label className="menu">
+          <span className="nascosto">Trasposizione</span>
           <select
             value={preferenze.trasposizione}
             // Il valore di un <select> è sempre testo: Number lo riporta a numero
@@ -39,7 +41,7 @@ function SelettoreAccordatura({ preferenze, cromatica, onCambia }) {
           </select>
         </label>
       )}
-    </div>
+    </>
   )
 }
 

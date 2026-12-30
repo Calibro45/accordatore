@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { cent, frequenza, nomeNota, notaVicina } from './note.js'
+import { cent, frequenza, nomeNota, notaVicina, scomponiNota } from './note.js'
 
 // toBe chiede l'uguaglianza esatta. Con i numeri decimali si usa toBeCloseTo:
 // il secondo valore dice quante cifre dopo la virgola devono coincidere.
@@ -41,5 +41,16 @@ describe('nomeNota', () => {
     [69, 'A4'],
   ])('%i è %s', (midi, nome) => {
     expect(nomeNota(midi)).toBe(nome)
+  })
+})
+
+describe('scomponiNota', () => {
+  it('separa lettera, diesis e ottava', () => {
+    // Per confrontare due oggetti si usa toEqual: toBe chiederebbe che siano lo stesso oggetto
+    expect(scomponiNota(37)).toEqual({ lettera: 'C', diesis: '#', ottava: 2 })
+  })
+
+  it('lascia vuoto il diesis se la nota non ce l’ha', () => {
+    expect(scomponiNota(40)).toEqual({ lettera: 'E', diesis: '', ottava: 2 })
   })
 })

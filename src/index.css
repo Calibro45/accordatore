@@ -1,15 +1,15 @@
-/* Stile essenziale e provvisorio: la grafica vera arriverà più avanti. */
-
 /* La palette: ogni colore ha un nome e si cambia solo qui.
    Nel resto del file si usa var(--nome), mai il codice del colore. */
 :root {
   --sfondo: #15181d;
-  --superficie: #20252d; /* pulsanti e menu, appena più chiari dello sfondo */
-  --bordo: #6b7585;
+  --superficie: #252b34; /* pulsanti e menu, appena più chiari dello sfondo */
+  --fascia: #1b2027; /* dietro l'onda */
+  --bordo: #4a5462;
   --testo: #f2f4f7;
   --testo-tenue: #a7b0bd; /* informazioni secondarie */
-  --verde: #5fd38d; /* corda in uso e corda intonata */
+  --verde: #5fd38d; /* corda intonata e pulsante "Avvia" */
   --verde-scuro: #2b4a3a; /* la scelta dell'utente */
+  --ambra: #f4b24a; /* nota fuori posto */
 }
 
 :root {
@@ -24,139 +24,275 @@ body {
   margin: 0;
 }
 
+/* Il bordo e lo spazio interno contano nella larghezza: fare i conti diventa più facile */
+* {
+  box-sizing: border-box;
+}
+
+/* ---- La schermata ---- */
+
 main {
-  max-width: 40rem;
+  /* Una colonna, larga come un telefono anche sul PC */
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-width: 27rem;
+  /* Alta come lo schermo, ma non oltre 54rem. "dvh" e non "vh": su iPhone tiene conto
+     della barra di Safari, che altrimenti coprirebbe il pulsante "Avvia" */
+  min-height: min(100dvh, 54rem);
   margin: 0 auto;
-  padding: 2rem 1rem;
-  text-align: center;
+  padding: 1rem;
+}
+
+/* Invisibile, ma letto dai lettori di schermo. "display: none" lo nasconderebbe anche a loro */
+.nascosto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 button,
 select {
   /* Almeno 44px di altezza: è la misura comoda da toccare con un dito */
   min-height: 3rem;
-  padding: 0 2rem;
   border: 2px solid var(--bordo);
-  border-radius: 0.5rem;
+  border-radius: 1rem;
   background: var(--superficie);
   color: inherit;
   font: inherit;
+  font-weight: 600;
 }
 
 button:disabled {
   opacity: 0.5;
 }
 
-select {
-  padding: 0 0.5rem;
+/* Il contorno per chi si sposta con la tastiera */
+button:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--testo);
+  outline-offset: 2px;
 }
 
-.selettore {
+/* La scelta dell'utente: "Auto", "Suono" oppure una corda */
+[aria-pressed='true'] {
+  border-color: var(--verde);
+  background: var(--verde-scuro);
+}
+
+/* ---- I menu in alto ---- */
+
+.menu-riga {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 1rem;
-}
-
-/* Spazio tra il menu dello strumento e quelli sotto */
-.selettore + .selettore {
-  margin-top: 1rem;
-}
-
-.selettore label {
-  display: grid;
-  gap: 0.25rem;
-}
-
-/* Tutta la riga si può toccare, non solo il quadratino */
-.suono {
-  display: inline-flex;
-  align-items: center;
   gap: 0.5rem;
-  min-height: 3rem;
-  margin-top: 0.5rem;
 }
 
-.suono input {
-  width: 1.25rem;
-  height: 1.25rem;
-  accent-color: var(--verde);
+.menu {
+  position: relative; /* la freccia qui sotto si posiziona rispetto al menu */
+  /* "auto": ogni menu parte dalla larghezza del suo nome più lungo, poi si divide lo spazio
+     che avanza. Con tutti uguali, "−½ tono" verrebbe tagliato */
+  flex: 1 1 auto;
+  min-width: 0; /* su uno schermo molto stretto il menu può accorciarsi, invece di uscire */
 }
+
+.menu select {
+  width: 100%;
+  padding: 0 1.4rem 0 0.6rem;
+  border: 0;
+  appearance: none; /* toglie la freccia del browser, diversa su ogni dispositivo */
+  text-overflow: ellipsis;
+}
+
+/* La nostra freccia: un quadratino con due soli bordi, ruotato */
+.menu::after {
+  content: '';
+  position: absolute;
+  top: 1.15rem;
+  right: 0.7rem;
+  width: 0.4rem;
+  height: 0.4rem;
+  border: solid var(--testo-tenue);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  pointer-events: none; /* il tocco deve arrivare al menu che sta sotto */
+}
+
+/* ---- La nota e cosa fare ---- */
+
+.lettura {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  height: 8.5rem;
+  /* Cifre tutte della stessa larghezza: il testo non balla quando i numeri cambiano */
+  font-variant-numeric: tabular-nums;
+}
+
+.lettura p {
+  margin: 0;
+}
+
+.lettura .nota {
+  display: flex;
+  justify-content: center;
+  /* Larghezza fissa: passando da E a C# il testo di fianco resta fermo */
+  flex: none;
+  width: 10.75rem;
+  font-size: 9.25rem;
+  font-weight: 800;
+  line-height: 0.85;
+}
+
+.dettagli {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 1.75rem;
+  padding-left: 0.4rem;
+  font-size: 3rem;
+  line-height: 0.9;
+}
+
+.azione {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.scarto {
+  font-size: 1.5rem;
+  font-weight: 500;
+}
+
+.lettura .sentita {
+  font-size: 0.95rem;
+  color: var(--testo-tenue);
+  white-space: nowrap;
+}
+
+/* La corda è a posto e la nota è ferma */
+.lettura.accordata {
+  color: var(--verde);
+}
+
+/* la corda è da accordare */
+.lettura.scordata {
+  color: var(--ambra);
+}
+
+/* ---- L'onda ---- */
+
+.fascia {
+  height: 7rem;
+  /* Annulla lo spazio ai lati di "main": la fascia arriva ai bordi dello schermo */
+  margin: 0 -1rem;
+  background: var(--fascia);
+}
+
+.onda {
+  display: block;
+  width: 100%;
+  height: 100%;
+  color: var(--verde); /* Onda.jsx disegna la linea con questo colore */
+}
+
+/* ---- Le corde ---- */
 
 .corde {
   display: grid;
   /* Colonne uguali, una per corda. Il numero arriva da Corde.jsx */
   grid-template-columns: repeat(var(--numero-corde), 1fr);
-  gap: 0.5rem;
-  margin: 1.5rem 0;
+  gap: 0.4rem;
 }
 
 .corde button {
+  min-height: 4.5rem;
   padding: 0;
-}
-
-.corde .auto {
-  grid-column: 1 / -1; /* occupa tutta la riga */
+  font-size: 1.15rem;
 }
 
 .corde small {
   display: block;
+  font-size: 0.85rem;
+  font-weight: 400;
   color: var(--testo-tenue);
 }
 
 /* La corda che si sta accordando */
 .corde .attuale {
-  border-color: var(--verde);
+  border-color: var(--ambra);
+  background: var(--ambra);
+  color: var(--sfondo);
 }
 
-/* La scelta dell'utente: "Auto" oppure una corda */
-.corde [aria-pressed='true'] {
-  background: var(--verde-scuro);
-}
-
-/* La corda accordata. Deve stare dopo la regola qui sopra: hanno la stessa importanza
-   (specificità), quindi vince l'ultima, e il verde si vede anche sulla corda scelta a mano */
+/* La corda accordata. Vince su [aria-pressed='true'] perché ha due classi contro un solo
+   attributo: il verde si vede anche sulla corda scelta a mano */
 .corde .accordata {
   border-color: var(--verde);
   background: var(--verde);
   color: var(--sfondo);
 }
 
+.corde .attuale small,
 .corde .accordata small {
   color: inherit;
 }
 
-.onda {
-  display: block;
-  width: 100%;
-  height: 10rem;
-  margin-top: 1.5rem;
-  color: var(--verde); /* Onda.jsx disegna la linea con questo colore */
+/* ---- I comandi in basso ---- */
+
+.comandi {
+  display: flex;
+  justify-content: space-between;
+  /* Occupa lo spazio libero sopra: i comandi restano in basso, vicino al pollice */
+  margin-top: auto;
 }
+
+.comandi button {
+  min-width: 7.25rem;
+  border-radius: 1.5rem;
+}
+
+.comandi .suono {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-left: auto; /* a destra anche quando "Auto" non c'è */
+}
+
+.comandi svg {
+  width: 1.4rem;
+}
+
+.messaggio {
+  margin: 0;
+  text-align: center;
+}
+
+.avvia {
+  min-height: 3.6rem;
+  border: 0;
+  background: var(--verde);
+  color: var(--sfondo);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+/* Mentre ascolta il pulsante serve poco: meno acceso, così non distrae dalla nota */
+.avvia.acceso {
+  background: var(--superficie);
+  color: var(--testo);
+}
+
+/* ---- Solo per le prove ---- */
 
 .diagnosi {
-  font-size: 0.85rem;
-  color: var(--testo-tenue);
-}
-
-.lettura {
-  /* Cifre tutte della stessa larghezza: il testo non balla quando i numeri cambiano */
-  font-variant-numeric: tabular-nums;
-}
-
-.nota {
-  margin: 1.5rem 0 0;
-  font-size: 5rem;
-  font-weight: 700;
-  line-height: 1;
-}
-
-/* La corda è a posto e la nota è ferma */
-.accordata {
-  color: var(--verde);
-}
-
-.sentita {
+  padding: 0 1rem;
+  text-align: center;
   font-size: 0.85rem;
   color: var(--testo-tenue);
 }
@@ -165,6 +301,11 @@ select {
   display: grid;
   justify-items: center;
   gap: 1rem;
-  margin-top: 2rem;
+  max-width: 25rem;
+  margin: 2rem auto;
   border: 1px dashed var(--bordo);
+}
+
+.generatore button {
+  padding: 0 1.5rem;
 }

@@ -1,6 +1,6 @@
 import { nomeNota } from '../musica/note.js'
 
-// "Auto" e un pulsante per ogni corda.
+// Un pulsante per ogni corda. "Auto" sta in Comandi.jsx.
 //
 // scelta:    posizione della corda scelta a mano, oppure null se siamo in automatico
 // attuale:   posizione della corda che si sta accordando, oppure null se non c'è suono
@@ -14,16 +14,6 @@ function Corde({ note, scelta, attuale, accordata, onScegli }) {
       // Una variabile CSS: dice a index.css quante colonne servono (6 o 4)
       style={{ '--numero-corde': note.length }}
     >
-      {/* aria-pressed dice anche a chi usa un lettore di schermo quale pulsante è attivo */}
-      <button
-        type="button"
-        className="auto"
-        aria-pressed={scelta === null}
-        onClick={() => onScegli(null)}
-      >
-        Auto
-      </button>
-
       {note.map((nota, posizione) => {
         // "accordata" vale per tutta l'app: va colorata solo la corda che si sta accordando
         let classe = posizione === attuale ? 'attuale' : undefined

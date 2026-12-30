@@ -25,9 +25,10 @@ export const ACCORDATURE = [
   { id: 'bassoDropD', strumento: 'basso', nome: 'Drop D', note: [26, 33, 38, 43] }, // D A D G
 ]
 
-// Di quanto si può abbassare tutto lo strumento, in semitoni
+// Di quanto si può abbassare tutto lo strumento, in semitoni.
+// I nomi sono corti perché tre menu devono stare in una riga sola sul telefono.
 export const TRASPOSIZIONI = [
-  { semitoni: 0, nome: 'Nessuna' },
-  { semitoni: -1, nome: 'Mezzo tono sotto' },
-  { semitoni: -2, nome: 'Un tono sotto' },
+  { semitoni: 0, nome: 'Normale' },
+  { semitoni: -1, nome: '−½ tono' },
+  { semitoni: -2, nome: '−1 tono' },
 ]

@@ -29,9 +29,19 @@ export function cent(hz, hzObiettivo) {
   return CENT_PER_OTTAVA * Math.log2(hz / hzObiettivo)
 }
 
+// Divide il nome di una nota nelle sue parti, per poterle mostrare con grandezze diverse:
+// 37 diventa { lettera: 'C', diesis: '#', ottava: 2 }. Senza diesis, "diesis" è un testo vuoto.
+export function scomponiNota(midi) {
+  const nome = NOMI[midi % SEMITONI_PER_OTTAVA]
+  return {
+    lettera: nome[0],
+    diesis: nome.slice(1), // tutto ciò che viene dopo la prima lettera
+    ottava: Math.floor(midi / SEMITONI_PER_OTTAVA) - 1,
+  }
+}
+
 // Da numero MIDI a nome con ottava: 40 diventa "E2".
 export function nomeNota(midi) {
-  const nome = NOMI[midi % SEMITONI_PER_OTTAVA]
-  const ottava = Math.floor(midi / SEMITONI_PER_OTTAVA) - 1
-  return nome + ottava
+  const { lettera, diesis, ottava } = scomponiNota(midi)
+  return lettera + diesis + ottava
 }

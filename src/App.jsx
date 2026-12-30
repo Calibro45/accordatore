@@ -3,7 +3,7 @@ import { useBip } from './audio/useBip.js'
 import { useGeneratore } from './audio/useGeneratore.js'
 import { useMicrofono } from './audio/useMicrofono.js'
 import { usePitch } from './audio/usePitch.js'
-import CasellaSuono from './componenti/CasellaSuono.jsx'
+import Comandi from './componenti/Comandi.jsx'
 import Corde from './componenti/Corde.jsx'
 import Diagnosi from './componenti/Diagnosi.jsx'
 import Lettura from './componenti/Lettura.jsx'
@@ -22,6 +22,17 @@ const TESTO_PULSANTE = {
   'in attesa': 'Annulla',
   attivo: 'Ferma',
 }
+
+// Cosa deve fare l'utente finché non si sente una nota
+const INVITO = {
+  fermo: 'Premi Avvia',
+  'in attesa': 'Consenti il microfono',
+  attivo: 'Suona la corda',
+}
+
+// I dati tecnici si vedono solo aprendo l'indirizzo con ?diagnosi in fondo. Sta fuori dal
+// componente perché l'indirizzo non cambia mentre l'app è aperta: basta leggerlo una volta.
+const MOSTRA_DIAGNOSI = new URLSearchParams(window.location.search).has('diagnosi')
 
 // Componente principale: mette insieme i pezzi dell'interfaccia.
 // La logica (audio, note, accordature) sta in file separati, non qui.
@@ -77,50 +88,73 @@ function App() {
   useBip({ analyser, verde: nuovoVerde, acceso: preferenze.suono, ignoraPer })
 
   return (
-    <main>
-      <h1>TuneIQ</h1>
-      <p>Accordatore cromatico per chitarra e basso</p>
+    <>
+      <main>
+        <h1 className="nascosto">TuneIQ, accordatore per chitarra e basso</h1>
 
-      <SelettoreStrumento strumento={preferenze.strumento} onCambia={scegliStrumento} />
-      <SelettoreAccordatura
-        preferenze={preferenze}
-        cromatica={cromatica}
-        onCambia={cambiaPreferenze}
-      />
-      <CasellaSuono
-        acceso={preferenze.suono}
-        onCambia={(suono) => cambiaPreferenze({ ...preferenze, suono })}
-      />
-      {!cromatica && (
-        <Corde
-          note={note}
-          scelta={cordaScelta}
-          attuale={cordaAttuale}
+        <div className="menu-riga">
+          <SelettoreStrumento strumento={preferenze.strumento} onCambia={scegliStrumento} />
+          <SelettoreAccordatura
+            preferenze={preferenze}
+            cromatica={cromatica}
+            onCambia={cambiaPreferenze}
+          />
+        </div>
+
+        <Lettura
+          hz={hz}
+          obiettivo={obiettivo}
+          scarto={scarto}
           accordata={accordata}
-          onScegli={setCordaScelta}
+          invito={INVITO[stato]}
         />
-      )}
 
-      {/* "() => ferma()" e non "ferma": altrimenti riceverebbe l'evento del clic come messaggio */}
-      <button
-        type="button"
-        onClick={stato === 'fermo' ? avvia : () => ferma()}
-        disabled={generatore.analyser !== null}
-      >
-        {TESTO_PULSANTE[stato]}
-      </button>
+        {/* La fascia c'è sempre, anche vuota: così premendo "Avvia" la pagina non salta */}
+        <div className="fascia">{analyser && <Onda analyser={analyser} />}</div>
 
-      {stato === 'in attesa' && <p>Consenti l’uso del microfono per continuare.</p>}
-      {messaggio && <p role="alert">{messaggio}</p>}
-      {analyser && <Lettura hz={hz} obiettivo={obiettivo} scarto={scarto} accordata={accordata} />}
-      {analyser && <Onda analyser={analyser} />}
-      {diagnosi && <Diagnosi dati={diagnosi} analyser={analyser} />}
+        {!cromatica && (
+          <Corde
+            note={note}
+            scelta={cordaScelta}
+            // Senza suono nessuna corda va colorata, nemmeno quella scelta a mano
+            attuale={hz === null ? null : cordaAttuale}
+            accordata={accordata}
+            onScegli={setCordaScelta}
+          />
+        )}
 
+        <Comandi
+          cromatica={cromatica}
+          auto={cordaScelta === null}
+          onAuto={() => setCordaScelta(null)}
+          suono={preferenze.suono}
+          onSuono={(suono) => cambiaPreferenze({ ...preferenze, suono })}
+        />
+
+        {messaggio && (
+          <p className="messaggio" role="alert">
+            {messaggio}
+          </p>
+        )}
+
+        {/* "() => ferma()" e non "ferma": altrimenti riceverebbe l'evento del clic come messaggio */}
+        <button
+          type="button"
+          className={stato === 'fermo' ? 'avvia' : 'avvia acceso'}
+          onClick={stato === 'fermo' ? avvia : () => ferma()}
+          disabled={generatore.analyser !== null}
+        >
+          {TESTO_PULSANTE[stato]}
+        </button>
+      </main>
+
+      {/* Sotto la schermata vera, così non la spostano */}
+      {MOSTRA_DIAGNOSI && diagnosi && <Diagnosi dati={diagnosi} analyser={analyser} />}
       {/* import.meta.env.DEV è vero solo con "npm run dev": online il pannello non c'è */}
       {import.meta.env.DEV && (
         <PannelloGeneratore generatore={generatore} disabilitato={stato !== 'fermo'} />
       )}
-    </main>
+    </>
   )
 }
 

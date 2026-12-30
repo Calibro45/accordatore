@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { calcolaVolume } from '../audio/volume.js'
 
-// PROVVISORIO: mostra cosa ha applicato davvero il dispositivo e il volume che sente, per
+// PROVVISORIO, visibile solo con ?diagnosi in fondo all'indirizzo: mostra cosa ha applicato davvero il dispositivo e il volume che sente, per
 // controllarli anche su iPhone. Per toglierlo basta eliminare questo file e la sua riga in App.jsx.
 
 function descrivi(valore) {
