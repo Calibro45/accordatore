@@ -7,7 +7,13 @@ import { nomeNota } from '../musica/note.js'
 // accordata: true quando quella corda è a posto e la nota è ferma
 function Corde({ note, scelta, attuale, accordata, onScegli }) {
   return (
-    <div className="corde" role="group" aria-label="Corda da accordare">
+    <div
+      className="corde"
+      role="group"
+      aria-label="Corda da accordare"
+      // Una variabile CSS: dice a index.css quante colonne servono (6 o 4)
+      style={{ '--numero-corde': note.length }}
+    >
       {/* aria-pressed dice anche a chi usa un lettore di schermo quale pulsante è attivo */}
       <button
         type="button"
@@ -34,7 +40,7 @@ function Corde({ note, scelta, attuale, accordata, onScegli }) {
             aria-pressed={posizione === scelta}
             onClick={() => onScegli(posizione)}
           >
-            {/* La prima nota della lista è la corda più grave, cioè la 6ª */}
+            {/* La prima nota della lista è la corda più grave: la 6ª sulla chitarra, la 4ª sul basso */}
             <small>{note.length - posizione}ª</small>
             {nomeNota(nota)}
           </button>

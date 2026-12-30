@@ -10,10 +10,11 @@ import Lettura from './componenti/Lettura.jsx'
 import Onda from './componenti/Onda.jsx'
 import PannelloGeneratore from './componenti/PannelloGeneratore.jsx'
 import SelettoreAccordatura from './componenti/SelettoreAccordatura.jsx'
+import SelettoreStrumento from './componenti/SelettoreStrumento.jsx'
 import { ACCORDATURE } from './musica/accordature.js'
 import { notaAccordata, trasponi, trovaObiettivo } from './musica/corde.js'
 import { cent, frequenza } from './musica/note.js'
-import { leggiPreferenze, salvaPreferenze } from './preferenze.js'
+import { cambiaStrumento, leggiPreferenze, salvaPreferenze } from './preferenze.js'
 
 const TESTO_PULSANTE = {
   fermo: 'Avvia',
@@ -33,12 +34,18 @@ function App() {
 
   // Passiamo la funzione senza chiamarla: React la esegue solo alla prima apertura
   const [preferenze, setPreferenze] = useState(leggiPreferenze)
-  // Posizione della corda scelta a mano (0 è la 6ª). null = automatico, e non si salva.
+  // Posizione della corda scelta a mano (0 è la più grave). null = automatico, e non si salva.
   const [cordaScelta, setCordaScelta] = useState(null)
 
   function cambiaPreferenze(nuove) {
     setPreferenze(nuove)
     salvaPreferenze(nuove)
+  }
+
+  function scegliStrumento(strumento) {
+    cambiaPreferenze(cambiaStrumento(preferenze, strumento))
+    // Si torna in automatico: la 6ª corda della chitarra, per esempio, sul basso non esiste
+    setCordaScelta(null)
   }
 
   // Il resto si calcola da ciò che abbiamo già, quindi non serve altro stato
@@ -64,8 +71,9 @@ function App() {
   return (
     <main>
       <h1>TuneIQ</h1>
-      <p>Accordatore cromatico per chitarra</p>
+      <p>Accordatore cromatico per chitarra e basso</p>
 
+      <SelettoreStrumento strumento={preferenze.strumento} onCambia={scegliStrumento} />
       <SelettoreAccordatura
         preferenze={preferenze}
         cromatica={cromatica}

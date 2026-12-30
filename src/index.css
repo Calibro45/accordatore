@@ -58,6 +58,11 @@ select {
   gap: 1rem;
 }
 
+/* Spazio tra il menu dello strumento e quelli sotto */
+.selettore + .selettore {
+  margin-top: 1rem;
+}
+
 .selettore label {
   display: grid;
   gap: 0.25rem;
@@ -80,8 +85,8 @@ select {
 
 .corde {
   display: grid;
-  /* Sei colonne uguali, una per corda */
-  grid-template-columns: repeat(6, 1fr);
+  /* Colonne uguali, una per corda. Il numero arriva da Corde.jsx */
+  grid-template-columns: repeat(var(--numero-corde), 1fr);
   gap: 0.5rem;
   margin: 1.5rem 0;
 }

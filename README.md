@@ -1,10 +1,10 @@
 # TuneIQ
 
-Accordatore cromatico per chitarra che gira nel browser, pensato per l'iPhone. L'audio del microfono viene analizzato sul dispositivo e non viene mai inviato altrove.
+Accordatore cromatico per chitarra e basso che gira nel browser, pensato per l'iPhone. L'audio del microfono viene analizzato sul dispositivo e non viene mai inviato altrove.
 
 **Indirizzo:** https://calibro45.github.io/tuneiq/
 
-**Stato:** in sviluppo. Si sceglie l'accordatura, oppure la modalità cromatica per accordare su qualsiasi nota, e l'app dice se tendere o allentare la corda, e di quanto. Quando la corda è a posto e la nota è ferma, la lettura diventa verde e si sente un bip.
+**Stato:** in sviluppo. Si scelgono lo strumento e l'accordatura, oppure la modalità cromatica per accordare su qualsiasi nota, e l'app dice se tendere o allentare la corda, e di quanto. Quando la corda è a posto e la nota è ferma, la lettura diventa verde e si sente un bip. Il basso è in arrivo: si può già scegliere, ma le note sotto i 50 Hz, come la sua 4ª corda, non vengono ancora riconosciute.
 
 ## Tecnologie
 
@@ -20,7 +20,7 @@ In arrivo: installazione come PWA e uso offline.
 
 ## Come si usa
 
-1. Scegli l'accordatura e, se serve, la trasposizione (mezzo tono o un tono sotto). L'app le ricorda.
+1. Scegli lo strumento, l'accordatura e, se serve, la trasposizione (mezzo tono o un tono sotto). L'app li ricorda.
 2. Premi "Avvia" e suona una corda: in "Auto" l'app trova da sola quella più vicina.
 3. Gira la chiavetta seguendo "Tendi" o "Allenta". Quando compare la spunta verde e senti il bip, la corda è accordata. Il bip suona una volta sola per corda e si può spegnere.
 4. Suona una corda alla volta, fermando le altre con la mano: se ne vibrano più insieme, l'app non riconosce la nota.
@@ -30,7 +30,7 @@ In arrivo: installazione come PWA e uso offline.
 
 ## Aggiungere un'accordatura
 
-Basta una riga in `src/musica/accordature.js`, con le note in numeri MIDI dalla 6ª corda (grave) alla 1ª (acuta). Poi si aggiunge una riga con i nomi delle note in `src/musica/accordature.test.js`.
+Basta una riga in `src/musica/accordature.js`, con lo strumento (`chitarra` o `basso`) e le note in numeri MIDI, dalla corda più grave alla più acuta. Poi si aggiunge una riga con i nomi delle note in `src/musica/accordature.test.js`.
 
 ## Avvio
 
@@ -71,6 +71,7 @@ npm run dev     # apre il server di sviluppo su http://localhost:5173/tuneiq/
 | `src/audio/useGeneratore.js` | Un suono di prova, solo per lo sviluppo |
 | `src/musica/note.js` | Le formule: da frequenza a nota e cent |
 | `src/musica/accordature.js` | L'elenco delle accordature |
+| `src/musica/strumenti.js` | L'elenco degli strumenti e le accordature di ognuno |
 | `src/musica/corde.js` | Trasposizione, nota da raggiungere, "tendi" o "allenta" |
 | `src/preferenze.js` | Salva e rilegge le scelte dell'utente |
 | `src/componenti/` | I pezzi dell'interfaccia, come il disegno dell'onda |

@@ -1,4 +1,5 @@
-import { ACCORDATURE, TRASPOSIZIONI } from '../musica/accordature.js'
+import { TRASPOSIZIONI } from '../musica/accordature.js'
+import { accordatureDi } from '../musica/strumenti.js'
 
 // I due menu: quale accordatura e quanto abbassarla.
 // Non conserva la scelta: la riceve da App.jsx e avvisa con onCambia quando cambia.
@@ -11,7 +12,8 @@ function SelettoreAccordatura({ preferenze, cromatica, onCambia }) {
           value={preferenze.accordatura}
           onChange={(evento) => onCambia({ ...preferenze, accordatura: evento.target.value })}
         >
-          {ACCORDATURE.map(({ id, nome }) => (
+          {/* Solo le accordature dello strumento scelto */}
+          {accordatureDi(preferenze.strumento).map(({ id, nome }) => (
             <option key={id} value={id}>
               {nome}
             </option>
