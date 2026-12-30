@@ -23,6 +23,14 @@ describe('creaCorrettoreOttava', () => {
     expect(correggi(82.4, 0.0017, 1060)).toBeCloseTo(329.6)
   })
 
+  it('riporta alla nota giusta la terza armonica', () => {
+    suona(108.7, 1000) // un LA un po' calante
+
+    // Valore letto davvero in una registrazione: il triplo del LA, che sembra un MI cantino
+    expect(correggi(327.9, 0.0019, 1020)).toBeCloseTo(109.3)
+    expect(correggi(108.7, 0.0018, 1040)).toBeCloseTo(108.7)
+  })
+
   it('accetta l’altra ottava se c’è una nuova pennata', () => {
     suona(MI_CANTINO, 1000)
     expect(correggi(82.4, 0.004, 1020)).toBe(82.4)

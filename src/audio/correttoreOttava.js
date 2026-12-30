@@ -1,10 +1,11 @@
-// Corregge gli errori di ottava mentre una corda si spegne.
+// Corregge gli errori di ottava, e delle altre armoniche, mentre una corda si spegne.
 //
 // Una corda non vibra a una sola frequenza: insieme alla nota ci sono le armoniche, al doppio,
 // al triplo e così via. Quando il suono è debole il rilevatore può confondersi e leggere la nota
-// un'ottava sopra (il doppio degli Hz) o sotto (la metà).
+// un'ottava sopra (il doppio degli Hz) o sotto (la metà), oppure un'altra armonica: il triplo
+// di un LA, per esempio, sembra un MI cantino.
 //
-// Una corda che si sta spegnendo però non può cambiare ottava da sola: serve una nuova pennata,
+// Una corda che si sta spegnendo però non può cambiare nota da sola: serve una nuova pennata,
 // che si riconosce perché il volume risale.
 
 import { cent } from '../musica/note.js'
@@ -22,11 +23,12 @@ function eStessaNota(hz, altri) {
   return Math.abs(cent(hz, altri)) <= STESSA_NOTA
 }
 
-// Sposta una frequenza di ottave intere, fino a quella più vicina al riferimento.
-// Ogni ottava raddoppia gli Hz: log2 dice quante ottave ci sono in mezzo.
+// Riporta vicino al riferimento una frequenza che ne è un multiplo (2, 3, 4 volte...) o una
+// frazione (la metà, un terzo...). Math.round trova quante volte una sta nell'altra.
+// Se la nota è davvero un'altra, il risultato resta lontano dal riferimento e chi chiama lo scarta.
 function portaVicino(hz, riferimento) {
-  const ottave = Math.round(Math.log2(hz / riferimento))
-  return hz / 2 ** ottave
+  if (hz >= riferimento) return hz / Math.round(hz / riferimento)
+  return hz * Math.round(riferimento / hz)
 }
 
 /**
@@ -60,7 +62,7 @@ export function creaCorrettoreOttava() {
       }
     }
 
-    // Non è la nota di prima, nemmeno in un'altra ottava
+    // Non è la nota di prima, nemmeno una sua armonica
     if (candidata !== null && eStessaNota(hz, candidata.hz)) candidata.hz = hz
     else candidata = { hz, inizio: ora }
 

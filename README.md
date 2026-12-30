@@ -63,7 +63,7 @@ npm run dev     # apre il server di sviluppo su http://localhost:5173/tuneiq/
 | `src/audio/filtro.js` | Le soglie per scartare il rumore e i cambiamenti invisibili |
 | `src/audio/mediana.js` | Il valore centrale di un gruppo di letture |
 | `src/audio/stabilizzatore.js` | Rende ferma la lettura e la mantiene per un secondo |
-| `src/audio/correttoreOttava.js` | Corregge i salti di ottava mentre una corda si spegne |
+| `src/audio/correttoreOttava.js` | Corregge i salti di ottava e di armonica mentre una corda si spegne |
 | `src/audio/volume.js` | Misura quanto è forte il suono |
 | `src/audio/notaFerma.js` | Dice se la nota si è assestata o si sta ancora muovendo |
 | `src/audio/bip.js` | Il suono di "corda intonata" |
