@@ -109,8 +109,8 @@ function App() {
           invito={INVITO[stato]}
         />
 
-        {/* La fascia c'è sempre, anche vuota: così premendo "Avvia" la pagina non salta */}
-        <div className="fascia">{analyser && <Onda analyser={analyser} />}</div>
+        {/* C'è sempre, anche da fermo: così premendo "Avvia" la pagina non salta */}
+        <Onda analyser={analyser} scarto={scarto} accordata={accordata} />
 
         {/* Un riquadro solo, perché "Auto" e "Suono" stanno ai lati del manico */}
         <div className="strumento">

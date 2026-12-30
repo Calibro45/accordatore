@@ -195,18 +195,18 @@ select:focus-visible {
 
 /* ---- L'onda ---- */
 
-.fascia {
+/* La fascia è lo sfondo del canvas; sopra ci disegna Onda.jsx */
+.onda {
+  /* Largo come "main" più il suo spazio ai lati: la fascia arriva ai bordi dello schermo */
+  width: calc(100% + 2rem);
   height: 7rem;
-  /* Annulla lo spazio ai lati di "main": la fascia arriva ai bordi dello schermo */
   margin: 0 -1rem;
   background: var(--fascia);
+  transition: background-color 0.25s; /* il verde arriva in un attimo, non di scatto */
 }
 
-.onda {
-  display: block;
-  width: 100%;
-  height: 100%;
-  color: var(--verde); /* Onda.jsx disegna la linea con questo colore */
+.onda.accordata {
+  background: var(--verde);
 }
 
 /* ---- La paletta ---- */
@@ -415,7 +415,7 @@ select:focus-visible {
     font-size: 2.3rem;
   }
 
-  .fascia {
+  .onda {
     height: 5rem;
   }
 }

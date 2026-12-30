@@ -78,6 +78,7 @@ Per vedere i dati tecnici del microfono (frequenza, filtri applicati e volume) b
 | `src/musica/strumenti.js` | L'elenco degli strumenti, con le accordature e i limiti di lettura di ognuno |
 | `src/musica/corde.js` | Trasposizione, nota da raggiungere, "tendi" o "allenta" |
 | `src/preferenze.js` | Salva e rilegge le scelte dell'utente |
+| `src/componenti/formaOnda.js` | I calcoli dell'onda: altezza e movimento |
 | `src/componenti/disegniPaletta.js` | Le misure della paletta di ogni strumento |
 | `src/componenti/` | I pezzi dell'interfaccia, come il disegno dell'onda |
 | `src/**/*.test.js` | I test, accanto al file che controllano |
