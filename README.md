@@ -25,8 +25,9 @@ In arrivo: installazione come PWA e uso offline.
 3. Gira la chiavetta seguendo "Tendi" o "Allenta". Quando compare la spunta verde e senti il bip, la corda è accordata. Il bip suona una volta sola per corda e si può spegnere.
 4. Suona una corda alla volta, fermando le altre con la mano: se ne vibrano più insieme, l'app non riconosce la nota.
 5. Se una corda è molto scordata, "Auto" può scambiarla per quella accanto: in quel caso tocca la corda che vuoi accordare.
-6. Per accordare liberamente scegli "Cromatica": l'app segue la nota più vicina a quella che suoni, senza corde né trasposizione. Guarda anche il nome della nota: una corda molto scordata viene guidata verso una nota diversa da quella che vuoi. Con lo strumento "Basso" si può accordare così anche il SI grave di un basso a 5 corde.
-7. Se cambi app o arriva una telefonata, l'accordatore va in pausa e il microfono si spegne. Per riprendere premi "Avvia".
+6. Con il basso tieni il telefono vicino all'amplificatore, a 20-30 cm: più lontano, in certi punti della stanza le note gravi quasi spariscono e "Auto" può indicare la corda sbagliata. Se succede, avvicinati oppure tocca la corda.
+7. Per accordare liberamente scegli "Cromatica": l'app segue la nota più vicina a quella che suoni, senza corde né trasposizione. Guarda anche il nome della nota: una corda molto scordata viene guidata verso una nota diversa da quella che vuoi. Con lo strumento "Basso" si può accordare così anche il SI grave di un basso a 5 corde.
+8. Se cambi app o arriva una telefonata, l'accordatore va in pausa e il microfono si spegne. Per riprendere premi "Avvia".
 
 ## Aggiungere un'accordatura
 

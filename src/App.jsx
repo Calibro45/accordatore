@@ -12,7 +12,7 @@ import PannelloGeneratore from './componenti/PannelloGeneratore.jsx'
 import SelettoreAccordatura from './componenti/SelettoreAccordatura.jsx'
 import SelettoreStrumento from './componenti/SelettoreStrumento.jsx'
 import { ACCORDATURE } from './musica/accordature.js'
-import { notaAccordata, trasponi, trovaObiettivo } from './musica/corde.js'
+import { notaAccordata, togliOttavaSopra, trasponi, trovaObiettivo } from './musica/corde.js'
 import { cent, frequenza } from './musica/note.js'
 import { STRUMENTI } from './musica/strumenti.js'
 import { cambiaStrumento, leggiPreferenze, salvaPreferenze } from './preferenze.js'
@@ -49,14 +49,19 @@ function App() {
   }
 
   const strumento = STRUMENTI.find(({ id }) => id === preferenze.strumento)
-  const { hz, ferma: notaFerma, ignoraPer } = usePitch(analyser, strumento)
+  const { hz: hzLetti, ferma: notaFerma, ignoraPer } = usePitch(analyser, strumento)
 
   // Il resto si calcola da ciò che abbiamo già, quindi non serve altro stato
   const accordatura = ACCORDATURE.find(({ id }) => id === preferenze.accordatura)
   const note = trasponi(accordatura.note, preferenze.trasposizione)
   const cromatica = note.length === 0 // la cromatica è l'unica senza corde
   // "nota: obiettivo" prende il campo "nota" e qui lo chiama "obiettivo"
-  const { corda: cordaAttuale, nota: obiettivo } = trovaObiettivo({ hz, note, cordaScelta })
+  const { corda: cordaAttuale, nota: obiettivo } = trovaObiettivo({
+    hz: hzLetti,
+    note,
+    cordaScelta,
+  })
+  const hz = cordaScelta === null ? hzLetti : togliOttavaSopra(hzLetti, obiettivo)
   // Arrotondiamo una volta sola, così numero, indicazione e verde sono sempre d'accordo
   const scarto = hz === null ? null : Math.round(cent(hz, frequenza(obiettivo)))
 

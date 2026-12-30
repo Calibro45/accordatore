@@ -6,6 +6,12 @@ import { cent, frequenza, notaVicina } from './note.js'
 // Entro questo scarto, in cent, la corda si considera intonata
 const TOLLERANZA = 3
 
+const OTTAVA = 1200 // in cent
+
+// Quanto si può essere lontani dall'ottava esatta perché sia un errore di lettura. Deve restare
+// piccolo: due corde più in là, sul basso, la nota è solo 200 cent sotto l'ottava.
+const MARGINE_OTTAVA = 100
+
 // Sposta tutte le corde dello stesso numero di semitoni: -1 è mezzo tono sotto.
 export function trasponi(note, semitoni) {
   return note.map((nota) => nota + semitoni)
@@ -29,7 +35,7 @@ export function trovaObiettivo({ hz, note, cordaScelta }) {
     return { corda: null, nota: hz === null ? null : notaVicina(hz) }
   }
 
-  // Il confronto con null è voluto: "if (cordaScelta)" salterebbe la più grave, che è la numero 0
+  // Il confronto con null è voluto: "if (cordaScelta)" salterebbe la più grave, la numero 0
   if (cordaScelta !== null) return { corda: cordaScelta, nota: note[cordaScelta] }
 
   // In automatico, senza suono, non si può sapere quale corda si vuole accordare
@@ -37,6 +43,17 @@ export function trovaObiettivo({ hz, note, cordaScelta }) {
 
   const corda = cordaPiuVicina(hz, note)
   return { corda, nota: note[corda] }
+}
+
+// Se il suono è un'ottava sopra la nota da raggiungere, lo riporta giù. Altrimenti non lo tocca.
+//
+// In certi punti di una stanza le note gravi quasi si cancellano, e al microfono arriva solo
+// l'ottava sopra. Va usata solo con la corda scelta a mano: in automatico non sappiamo quale corda
+// suona, e potrebbe essere davvero un'altra, un'ottava più in alto.
+export function togliOttavaSopra(hz, nota) {
+  if (hz === null) return null
+  const distanzaDallOttava = Math.abs(cent(hz, frequenza(nota)) - OTTAVA)
+  return distanzaDallOttava <= MARGINE_OTTAVA ? hz / 2 : hz
 }
 
 export function eIntonata(scarto) {

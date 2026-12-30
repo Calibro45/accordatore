@@ -4,6 +4,7 @@ import {
   eIntonata,
   indicazione,
   notaAccordata,
+  togliOttavaSopra,
   trasponi,
   trovaObiettivo,
 } from './corde.js'
@@ -129,5 +130,31 @@ describe('indicazione', () => {
     [4, 'Allenta'],
   ])('con %i cent dice %s', (scarto, testo) => {
     expect(indicazione(scarto)).toBe(testo)
+  })
+})
+
+describe('togliOttavaSopra', () => {
+  const LA_BASSO = 33 // la 3ª corda del basso, 55 Hz
+
+  it('riporta giù una lettura un’ottava sopra', () => {
+    expect(togliOttavaSopra(110, LA_BASSO)).toBe(55)
+    expect(togliOttavaSopra(107, LA_BASSO)).toBe(53.5) // corda calante di circa 48 cent
+  })
+
+  it('non tocca una lettura già giusta', () => {
+    expect(togliOttavaSopra(55, LA_BASSO)).toBe(55)
+  })
+
+  it('non tocca un’altra corda suonata per sbaglio', () => {
+    // Il SOL è 1000 cent sopra: riportato giù, l'app direbbe di tendere una corda già giusta
+    expect(togliOttavaSopra(98, LA_BASSO)).toBe(98)
+  })
+
+  it('non tocca una corda molto lenta, un’ottava sotto', () => {
+    expect(togliOttavaSopra(27.5, LA_BASSO)).toBe(27.5)
+  })
+
+  it('senza suono restituisce null', () => {
+    expect(togliOttavaSopra(null, LA_BASSO)).toBe(null)
   })
 })
