@@ -66,6 +66,11 @@ describe('creaControlloFerma', () => {
     expect(suona({ inizio: 280, fine: 900, da: 0 }).at(-1)).toBe(true)
   })
 
+  it('considera ferma una nota che si muove appena più di un cent', () => {
+    // Visto in una registrazione: un LA accordato si spostava di poco più di 1 cent in 0,9 secondi
+    expect(suona({ inizio: 0, fine: 900, da: 0, a: -1.15 }).at(-1)).toBe(true)
+  })
+
   it('sopporta un piccolo tremolio, ma non un vero movimento', () => {
     suona({ inizio: 0, fine: 900, da: 0 })
     expect(controllaFerma(la(0.5), 920)).toBe(true)

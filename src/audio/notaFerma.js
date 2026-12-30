@@ -10,8 +10,9 @@ import { cent } from '../musica/note.js'
 const DURATA = 900
 
 // Di quanti cent può spostarsi in quel tempo ed essere ancora considerata ferma.
-// Provato su iPhone: con 2 la 6ª corda risultava ferma mentre scendeva ancora, piano.
-const MOVIMENTO_MASSIMO = 1
+// Provato con registrazioni vere: con 1 un LA accordato a volte restava senza verde, con 3 la
+// 6ª corda risultava ferma mentre scendeva ancora, piano.
+const MOVIMENTO_MASSIMO = 1.25
 
 // Una lettura mancata ogni tanto è normale. Oltre questi millisecondi il suono si è interrotto.
 const PAUSA_MASSIMA = 100
