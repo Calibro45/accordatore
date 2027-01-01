@@ -27,7 +27,8 @@ Accordatore cromatico per chitarra e basso che gira nel browser, pensato per l'i
 6. Se una corda è molto scordata, "Auto" può scambiarla per quella accanto: in quel caso tocca la chiavetta della corda che vuoi accordare. Per tornare indietro tocca "Auto".
 7. Con il basso tieni il telefono vicino all'amplificatore, a 20-30 cm: più lontano, in certi punti della stanza le note gravi quasi spariscono e "Auto" può indicare la corda sbagliata. Se succede, avvicinati oppure tocca la chiavetta della corda.
 8. Per accordare liberamente scegli "Cromatica": l'app segue la nota più vicina a quella che suoni, senza corde né trasposizione. Guarda anche il nome della nota: una corda molto scordata viene guidata verso una nota diversa da quella che vuoi. Con lo strumento "Basso" si può accordare così anche il SI grave di un basso a 5 corde.
-9. Se cambi app o arriva una telefonata, l'accordatore va in pausa e il microfono si spegne. Per riprendere premi "Avvia".
+9. Mentre l'accordatore ascolta lo schermo resta acceso. Con "Ferma" torna a spegnersi come sempre.
+10. Se cambi app o arriva una telefonata, l'accordatore va in pausa e il microfono si spegne. Per riprendere premi "Avvia".
 
 ## Installare l'app sul telefono
 
@@ -98,6 +99,8 @@ Per vedere i dati tecnici del microfono (frequenza, filtri applicati e volume) b
 | `src/musica/accordature.js` | L'elenco delle accordature |
 | `src/musica/strumenti.js` | L'elenco degli strumenti, con le accordature e i limiti di lettura di ognuno |
 | `src/musica/corde.js` | Trasposizione, nota da raggiungere, "tendi" o "allenta" |
+| `src/schermoAcceso.js` | Chiede al telefono di non spegnere lo schermo |
+| `src/useSchermoAcceso.js` | Lo fa solo mentre l'accordatore ascolta |
 | `src/preferenze.js` | Salva e rilegge le scelte dell'utente |
 | `src/componenti/formaOnda.js` | I calcoli dell'onda: altezza e movimento |
 | `src/componenti/disegniPaletta.js` | Le misure della paletta di ogni strumento |

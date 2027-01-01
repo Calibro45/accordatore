@@ -17,6 +17,7 @@ import { notaAccordata, togliOttavaSopra, trasponi, trovaObiettivo } from './mus
 import { cent, frequenza } from './musica/note.js'
 import { STRUMENTI } from './musica/strumenti.js'
 import { cambiaStrumento, leggiPreferenze, salvaPreferenze } from './preferenze.js'
+import { useSchermoAcceso } from './useSchermoAcceso.js'
 
 const TESTO_PULSANTE = {
   fermo: 'Avvia',
@@ -45,6 +46,9 @@ function App() {
   const analyser = analyserMicrofono ?? generatore.analyser
   // Vale anche mentre si aspetta il permesso del microfono: da quel momento serve il silenzio
   const inAscolto = stato !== 'fermo' || analyser !== null
+  // Parte già dal tocco su "Avvia", senza aspettare il microfono: per prudenza, perché un browser
+  // potrebbe accettare queste richieste solo subito dopo un tocco
+  useSchermoAcceso(inAscolto)
 
   // Passiamo la funzione senza chiamarla: React la esegue solo alla prima apertura
   const [preferenze, setPreferenze] = useState(leggiPreferenze)
