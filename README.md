@@ -75,6 +75,8 @@ Per vedere i dati tecnici del microfono (frequenza, filtri applicati e volume) b
 | `src/audio/useSegnale.js` | Decide quando farlo sentire |
 | `src/audio/notaCorda.js` | La nota di una corda, da ascoltare per accordare a orecchio |
 | `src/audio/useNotaCorda.js` | La fa partire e la interrompe |
+| `src/audio/riverbero.js` | L'effetto di una stanza, usato dai due suoni |
+| `src/audio/sessioneAudio.js` | Dice all'iPhone se stiamo ascoltando o suonando |
 | `src/audio/useGeneratore.js` | Un suono di prova, solo per lo sviluppo |
 | `src/musica/note.js` | Le formule: da frequenza a nota e cent |
 | `src/musica/accordature.js` | L'elenco delle accordature |

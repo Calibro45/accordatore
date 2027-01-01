@@ -5,6 +5,8 @@
 // l'altoparlante di un telefono rende poco le note gravi, ma se sente le armoniche l'orecchio
 // ricostruisce da solo la fondamentale che manca.
 
+import { creaRiverbero } from './riverbero.js'
+
 // Tutti i tempi sono in secondi, perché la Web Audio API li misura così
 export const DURATA = 5
 const DURATA_SALITA = 0.008 // quasi subito, come una corda pizzicata
@@ -14,8 +16,13 @@ const DURATA_CHIUSURA = 0.05 // quando si interrompe la nota prima che finisca
 // Le corde gravi ne hanno molte di più sotto questo limite, ed è ciò che le fa sentire.
 const HZ_ARMONICHE = 1500
 
+// Più corto di quello dell'accordo: dà un po' di profondità, ma la nota deve restare
+// pulita. Il chorus invece qui non va usato: le sue copie scordate renderebbero incerta la nota.
+const DURATA_RIVERBERO = 0.9
+const VOLUME_RIVERBERO = 0.8
+
 // Il più alto possibile senza che la nota più grave superi 1, il massimo: oltre, il suono gracchia
-const VOLUME = 0.3
+const VOLUME = 0.27
 // Una discesa esponenziale non può arrivare a 0: ci si ferma dove non si sente più niente
 const QUASI_ZERO = 0.001
 
@@ -47,6 +54,12 @@ export function suonaCorda(contesto, hz) {
   uscita.gain.value = VOLUME / forzaTotale
   uscita.connect(contesto.destination)
 
+  const ingresso = creaRiverbero(contesto, {
+    arrivo: uscita, // e non l'altoparlante: così interrompendo la nota si zittisce anche l'eco
+    durata: DURATA_RIVERBERO,
+    volume: VOLUME_RIVERBERO,
+  })
+
   armoniche.forEach((armonica) => {
     const fine = adesso + armonica.durata
 
@@ -59,7 +72,7 @@ export function suonaCorda(contesto, hz) {
     volume.gain.linearRampToValueAtTime(armonica.forza, adesso + DURATA_SALITA)
     volume.gain.exponentialRampToValueAtTime(QUASI_ZERO, fine)
 
-    oscillatore.connect(volume).connect(uscita)
+    oscillatore.connect(volume).connect(ingresso)
     oscillatore.start(adesso)
     oscillatore.stop(fine)
   })

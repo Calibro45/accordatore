@@ -2,6 +2,8 @@
 // presi dal mondo della chitarra, chorus e riverbero.
 // Il suono lo crea il browser: non c'è nessun file audio da scaricare.
 
+import { creaRiverbero } from './riverbero.js'
+
 // DO, MI e SOL acuti, in Hz: insieme fanno un accordo maggiore. Sono più acute di qualsiasi nota
 // che cerchiamo (vedi HZ_MASSIMI in filtro.js) e l'altoparlante di un telefono le rende bene.
 export const NOTE_ACCORDO = [1046.5, 1318.5, 1568]
@@ -15,10 +17,8 @@ const DURATA_SALITA = 0.012
 // Le copie si inseguono, e il suono ondeggia invece di restare fermo.
 const COPIE = [-6, 0, 6]
 
-// Il riverbero: l'eco di una stanza che non c'è
 const DURATA_RIVERBERO = 1.3
 const VOLUME_RIVERBERO = 0.8
-const HZ_RIVERBERO = 3200 // sopra si taglia: nelle stanze vere gli acuti si spengono per primi
 
 // Da 0 (muto) a 1 (il massimo)
 const VOLUME_NOTA = 0.16
@@ -33,43 +33,6 @@ export const DURATA_SORDITA = 1500
 // Suona una volta sola per corda: "ultima" è la nota (numero MIDI) dell'ultimo segnale, o null
 export function deveSuonare(verde, ultima) {
   return verde !== null && verde !== ultima
-}
-
-// L'impronta di una stanza: tanti echi vicinissimi e disordinati, cioè rumore, che si spengono
-// piano. Due canali diversi, così in cuffia il suono sembra largo.
-function creaImpronta(contesto) {
-  const campioni = Math.round(contesto.sampleRate * DURATA_RIVERBERO)
-  const impronta = contesto.createBuffer(2, campioni, contesto.sampleRate)
-
-  for (let canale = 0; canale < 2; canale++) {
-    const dati = impronta.getChannelData(canale)
-    for (let i = 0; i < campioni; i++) {
-      const rumore = Math.random() * 2 - 1 // tra -1 e +1, come ogni campione audio
-      dati[i] = rumore * (1 - i / campioni) ** 3.2 // l'esponente decide quanto in fretta si spegne
-    }
-  }
-  return impronta
-}
-
-// Restituisce il nodo in cui far entrare il suono: ne esce sia pulito sia con il riverbero.
-function creaRiverbero(contesto) {
-  const ingresso = contesto.createGain()
-  ingresso.connect(contesto.destination) // il suono pulito va diretto all'altoparlante
-
-  // Il ConvolverNode ripete il suono per ogni eco dell'impronta
-  const stanza = contesto.createConvolver()
-  stanza.buffer = creaImpronta(contesto)
-
-  const taglio = contesto.createBiquadFilter()
-  taglio.type = 'lowpass' // lascia passare solo ciò che è più grave di "frequency"
-  taglio.frequency.value = HZ_RIVERBERO
-
-  const volume = contesto.createGain()
-  volume.gain.value = VOLUME_RIVERBERO
-
-  // connect restituisce il nodo di arrivo, quindi i collegamenti si possono mettere in fila
-  ingresso.connect(stanza).connect(taglio).connect(volume).connect(contesto.destination)
-  return ingresso
 }
 
 function suonaNota(contesto, uscita, { hz, scordata, inizio }) {
@@ -99,7 +62,11 @@ function suonaNota(contesto, uscita, { hz, scordata, inizio }) {
 // Usa il contesto audio già aperto: su iOS uno nuovo potrebbe partire solo con un altro tocco.
 export function suonaSegnale(contesto) {
   // Nel riverbero passa solo il segnale, mai il suono del microfono
-  const uscita = creaRiverbero(contesto)
+  const uscita = creaRiverbero(contesto, {
+    arrivo: contesto.destination,
+    durata: DURATA_RIVERBERO,
+    volume: VOLUME_RIVERBERO,
+  })
   const adesso = contesto.currentTime // l'orologio del contesto
 
   NOTE_ACCORDO.forEach((hz, posizione) => {
