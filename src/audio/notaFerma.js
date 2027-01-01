@@ -5,17 +5,34 @@
 
 import { cent } from '../musica/note.js'
 
-// Per quanti millisecondi la nota deve restare ferma.
-// Provato su iPhone: la 6ª corda può fermarsi per mezzo secondo e poi scendere ancora.
-const DURATA = 900
+// La nota è ferma se rispetta almeno una di queste regole.
+//
+// durata:    per quanti millisecondi deve restare ferma
+// movimento: di quanti cent può spostarsi in quel tempo
+//
+// I valori vengono da prove su iPhone e con registrazioni vere. Accorciare le durate fa accendere
+// il verde su corde ancora in discesa: la 6ª, per esempio, può fermarsi mezzo secondo e poi calare.
+const REGOLE = [
+  // Quasi immobile: basta poco tempo
+  { durata: 900, movimento: 1.25 },
+  // Quando il suono si affievolisce la lettura oscilla di più: serve più tempo per fidarsi
+  { durata: 1500, movimento: 3 },
+]
 
-// Di quanti cent può spostarsi in quel tempo ed essere ancora considerata ferma.
-// Provato con registrazioni vere: con 1 un LA accordato a volte restava senza verde, con 3 la
-// 6ª corda risultava ferma mentre scendeva ancora, piano.
-const MOVIMENTO_MASSIMO = 1.25
+// Le letture più vecchie di così non servono a nessuna regola
+const DURATA_MASSIMA = Math.max(...REGOLE.map((regola) => regola.durata))
 
 // Una lettura mancata ogni tanto è normale. Oltre questi millisecondi il suono si è interrotto.
 const PAUSA_MASSIMA = 100
+
+function rispetta({ durata, movimento }, letture, ora) {
+  // La lettura più recente tra quelle abbastanza vecchie: da lì in poi copriamo tutta la durata
+  const inizio = letture.findLastIndex((lettura) => ora - lettura.ora >= durata)
+  if (inizio === -1) return false // la nota suona da troppo poco tempo
+
+  const frequenze = letture.slice(inizio).map((lettura) => lettura.hz)
+  return cent(Math.max(...frequenze), Math.min(...frequenze)) <= movimento
+}
 
 /**
  * Crea un controllo che ricorda le letture più recenti (una closure,
@@ -37,12 +54,11 @@ export function creaControlloFerma() {
     if (ultima && ora - ultima.ora > PAUSA_MASSIMA) recenti = []
     recenti.push({ hz, ora })
 
-    // Toglie le letture più vecchie di DURATA, tenendone una che copra l'inizio
-    while (recenti.length > 1 && ora - recenti[1].ora >= DURATA) recenti.shift()
+    // Toglie le letture troppo vecchie, tenendone una che copra l'inizio
+    while (recenti.length > 1 && ora - recenti[1].ora >= DURATA_MASSIMA) recenti.shift()
 
-    const frequenze = recenti.map((lettura) => lettura.hz)
-    const movimento = cent(Math.max(...frequenze), Math.min(...frequenze))
-    ferma = ora - recenti[0].ora >= DURATA && movimento <= MOVIMENTO_MASSIMO
+    // some: basta che una regola sia rispettata
+    ferma = REGOLE.some((regola) => rispetta(regola, recenti, ora))
     return ferma
   }
 }

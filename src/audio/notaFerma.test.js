@@ -76,4 +76,10 @@ describe('creaControlloFerma', () => {
     expect(controllaFerma(la(0.5), 920)).toBe(true)
     expect(controllaFerma(la(2), 940)).toBe(false)
   })
+
+  it('considera ferma una nota che si sposta di 2,5 cent in 1,5 secondi', () => {
+    const risposte = suona({ inizio: 0, fine: 1500, da: 0, a: 2.5 })
+    expect(risposte.at(-1)).toBe(true)
+    expect(risposte.slice(0, -1)).not.toContain(true)
+  })
 })
