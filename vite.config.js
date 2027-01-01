@@ -2,6 +2,7 @@ import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 import { manifest } from './manifest.js'
+import { regoleDiSicurezza } from './sicurezza.js'
 
 // Configurazione di Vite, lo strumento che avvia il server di sviluppo e crea la build.
 // Anche Vitest legge questo file, quindi non serve una configurazione separata per i test.
@@ -13,6 +14,9 @@ export default defineConfig({
   plugins: [
     // Insegna a Vite a capire il JSX e aggiorna la pagina quando salvi un file
     react(),
+
+    // Vieta alla pagina di contattare altri siti
+    regoleDiSicurezza(),
 
     // Rende l'app installabile e utilizzabile senza rete. Nella build aggiunge il manifest e un
     // service worker: un programma che conserva i file dell'app sul telefono e, da lì in poi,

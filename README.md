@@ -1,6 +1,6 @@
 # TuneIQ
 
-Accordatore cromatico per chitarra e basso che gira nel browser, pensato per l'iPhone. L'audio del microfono viene analizzato sul dispositivo e non viene mai inviato altrove.
+Accordatore cromatico per chitarra e basso che gira nel browser, pensato per l'iPhone. L'audio del microfono viene analizzato sul dispositivo e non viene mai inviato altrove: una regola di sicurezza (Content Security Policy) vieta alla pagina di contattare altri siti.
 
 **Indirizzo:** https://calibro45.github.io/tuneiq/
 
@@ -72,6 +72,7 @@ Per vedere i dati tecnici del microfono (frequenza, filtri applicati e volume) b
 |---|---|
 | `index.html` | La pagina che ospita l'app |
 | `manifest.js` | Nome, icona e colori dell'app installata |
+| `sicurezza.js` | Le regole che vietano alla pagina di contattare altri siti |
 | `vite.config.js` | La configurazione della build e dell'uso senza rete |
 | `public/` | Le icone |
 | `src/main.jsx` | Il punto di partenza di React |
