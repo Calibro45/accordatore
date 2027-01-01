@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { frequenza } from '../musica/note.js'
 import { DURATA, suonaCorda } from './notaCorda.js'
+import { impostaSessione } from './sessioneAudio.js'
 
 /**
  * Fa sentire la nota di una corda, una alla volta.
@@ -24,6 +25,8 @@ export function useNotaCorda() {
   function suona(posizione, nota) {
     smetti() // se ne stava suonando un'altra
 
+    // Prima di creare il contesto: così nasce già con le regole giuste
+    impostaSessione('playback')
     // Un contesto nuovo per ogni nota: su iOS parte solo se nasce dal tocco dell'utente
     const interrompi = suonaCorda(new AudioContext(), frequenza(nota))
     // A fine nota chiudiamo tutto: un contesto aperto consuma batteria anche in silenzio

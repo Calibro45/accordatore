@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { creaAnalyser } from './creaAnalyser.js'
 import { messaggioErrore } from './erroriMicrofono.js'
 import { osservaInterruzioni } from './interruzioni.js'
+import { impostaSessione } from './sessioneAudio.js'
 
 // Il browser "migliora" la voce per le chiamate, ma così deforma il suono della chitarra.
 // Sono richieste, non ordini: il dispositivo può ignorarle.
@@ -59,6 +60,9 @@ export function useMicrofono() {
 
     setMessaggio(null)
     setStato('in attesa')
+
+    // Se prima si è ascoltata una nota, il tipo è 'playback', che non permette il microfono
+    impostaSessione('auto')
 
     // L'AudioContext va creato qui, prima di ogni "await": iOS lo fa partire
     // solo se nasce direttamente dal tocco dell'utente.
