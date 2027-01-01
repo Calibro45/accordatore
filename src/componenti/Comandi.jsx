@@ -1,9 +1,10 @@
-// La riga con "Auto" e "Suono".
+// La riga con "Auto" e "Avviso".
 // Non conserva le scelte: le riceve da App.jsx e avvisa quando cambiano.
 //
 // cromatica: true se non ci sono corde da scegliere. In quel caso "Auto" non serve.
 // auto:      true se è l'app a trovare la corda
-// suono:     true se si vuole il segnale acustico
+// suono:     true se si vuole l'accordo che avvisa quando la corda è intonata. Non riguarda la nota
+//            che si sente toccando una chiavetta: per questo il pulsante si chiama "Avviso".
 function Comandi({ cromatica, auto, onAuto, suono, onSuono }) {
   return (
     <div className="comandi">
@@ -18,7 +19,7 @@ function Comandi({ cromatica, auto, onAuto, suono, onSuono }) {
         type="button"
         className="suono"
         aria-pressed={suono}
-        aria-label="Suono quando la corda è intonata"
+        aria-label="Avviso sonoro quando la corda è intonata"
         onClick={() => onSuono(!suono)}
       >
         {/* L'altoparlante. "currentColor" vuol dire: lo stesso colore del testo del pulsante */}
@@ -39,7 +40,7 @@ function Comandi({ cromatica, auto, onAuto, suono, onSuono }) {
             }
           />
         </svg>
-        Suono
+        Avviso
       </button>
     </div>
   )

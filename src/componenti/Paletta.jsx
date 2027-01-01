@@ -5,24 +5,27 @@ const RAGGIO_PIOLO = 14
 // Dove finisce il gambo della chiavetta, vicino al bordo del foglio
 const FINE_GAMBO = { sinistra: 80, destra: LARGHEZZA - 80 }
 
-// La paletta dello strumento. Le chiavette sono i pulsanti per scegliere la corda.
+// La paletta dello strumento. Le chiavette sono i pulsanti delle corde.
 //
 // strumento: l'id di uno strumento di strumenti.js: decide quale disegno usare
 // note:      i numeri MIDI delle corde. Vuoto in cromatica: le chiavette restano spente.
 // scelta:    posizione della corda scelta a mano, oppure null se siamo in automatico
 // attuale:   posizione della corda che si sta accordando, oppure null se non c'è suono
 // accordata: true quando quella corda è a posto e la nota è ferma
-function Paletta({ strumento, note, scelta, attuale, accordata, onScegli }) {
+// suonata:   posizione della corda che sta suonando, oppure null se nessuna corda sta suonando
+// onTocca:   riceve la posizione della corda toccata. Cosa farne lo decide App.jsx.
+function Paletta({ strumento, note, scelta, attuale, accordata, suonata, onTocca }) {
   const { legno, scritta, corde } = DISEGNI[strumento]
 
   // La stessa classe va sulla corda e sulla sua chiavetta, così cambiano colore insieme
   function classe(posizione) {
+    if (posizione === suonata) return 'suonata'
     if (posizione !== attuale) return ''
     return accordata ? 'accordata' : 'attuale'
   }
 
   return (
-    <div className="paletta" role="group" aria-label="Corda da accordare">
+    <div className="paletta" role="group" aria-label="Corde">
       {/* viewBox dice quanto è grande il foglio su cui si disegna. La grandezza vera la decide
           index.css: il browser fa la proporzione, e le linee restano nitide.
           In un SVG chi viene dopo copre chi viene prima. */}
@@ -91,7 +94,7 @@ function Paletta({ strumento, note, scelta, attuale, accordata, onScegli }) {
             // La prima nota della lista è la corda più grave: la 6ª sulla chitarra, la 4ª sul basso
             aria-label={`${note.length - posizione}ª corda, ${nome}`}
             aria-pressed={posizione === scelta}
-            onClick={() => onScegli(posizione)}
+            onClick={() => onTocca(posizione)}
           >
             {nome}
           </button>

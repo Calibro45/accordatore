@@ -10,6 +10,7 @@
   --verde: #5fd38d; /* corda intonata e pulsante "Avvia" */
   --verde-scuro: #2b4a3a; /* la scelta dell'utente */
   --ambra: #f4b24a; /* nota fuori posto */
+  --viola: #c58af9; /* la corda che si sta ascoltando */
 
   /* I materiali della paletta */
   --legno-chiaro: #6b4632;
@@ -87,7 +88,7 @@ select:focus-visible {
   outline-offset: 2px;
 }
 
-/* La scelta dell'utente: "Auto" e "Suono" */
+/* La scelta dell'utente: "Auto" e "Avviso" */
 [aria-pressed='true'] {
   border-color: var(--verde);
   background: var(--verde-scuro);
@@ -295,6 +296,12 @@ select:focus-visible {
   stroke-width: 6;
 }
 
+/* La corda che stai ascoltando */
+.corda.suonata {
+  stroke: var(--viola);
+  stroke-width: 6;
+}
+
 .chiavetta {
   position: absolute;
   width: 17%;
@@ -338,6 +345,13 @@ select:focus-visible {
 .chiavetta.accordata {
   border-color: var(--verde);
   background: var(--verde);
+  color: var(--sfondo);
+}
+
+/* La corda che sta suonando */
+.chiavetta.suonata {
+  border-color: var(--viola);
+  background: var(--viola);
   color: var(--sfondo);
 }
 

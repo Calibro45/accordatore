@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useGeneratore } from './audio/useGeneratore.js'
 import { useMicrofono } from './audio/useMicrofono.js'
+import { useNotaCorda } from './audio/useNotaCorda.js'
 import { usePitch } from './audio/usePitch.js'
 import { useSegnale } from './audio/useSegnale.js'
 import Comandi from './componenti/Comandi.jsx'
@@ -42,15 +43,20 @@ function App() {
 
   // Ne è acceso al massimo uno. Da qui in poi non importa da dove arriva il suono.
   const analyser = analyserMicrofono ?? generatore.analyser
+  // Vale anche mentre si aspetta il permesso del microfono: da quel momento serve il silenzio
+  const inAscolto = stato !== 'fermo' || analyser !== null
 
   // Passiamo la funzione senza chiamarla: React la esegue solo alla prima apertura
   const [preferenze, setPreferenze] = useState(leggiPreferenze)
   // Posizione della corda scelta a mano (0 è la più grave). null = automatico, e non si salva.
   const [cordaScelta, setCordaScelta] = useState(null)
+  // La nota da ascoltare per accordare a orecchio
+  const notaCorda = useNotaCorda()
 
   function cambiaPreferenze(nuove) {
     setPreferenze(nuove)
     salvaPreferenze(nuove)
+    notaCorda.smetti() // con un'altra accordatura la corda non ha più quella nota
   }
 
   function scegliStrumento(strumento) {
@@ -85,6 +91,17 @@ function App() {
   if (nuovoVerde !== verde) setVerde(nuovoVerde)
   const accordata = nuovoVerde !== null
 
+  function avviaAccordatore() {
+    notaCorda.smetti() // altrimenti il microfono la sentirebbe, e direbbe "Intonata"
+    avvia()
+  }
+
+  // In ascolto la chiavetta sceglie la corda da accordare. Da fermo ne fa sentire la nota.
+  function toccaCorda(posizione) {
+    if (inAscolto) setCordaScelta(posizione)
+    else notaCorda.suona(posizione, note[posizione])
+  }
+
   useSegnale({ analyser, verde: nuovoVerde, acceso: preferenze.suono, ignoraPer })
 
   return (
@@ -103,16 +120,17 @@ function App() {
 
         <Lettura
           hz={hz}
-          obiettivo={obiettivo}
+          // Mentre si ascolta una nota, in grande c'è quella
+          obiettivo={notaCorda.corda === null ? obiettivo : note[notaCorda.corda]}
           scarto={scarto}
           accordata={accordata}
-          invito={INVITO[stato]}
+          invito={notaCorda.corda === null ? INVITO[stato] : 'Ascolta'}
         />
 
         {/* C'è sempre, anche da fermo: così premendo "Avvia" la pagina non salta */}
         <Onda analyser={analyser} scarto={scarto} accordata={accordata} />
 
-        {/* Un riquadro solo, perché "Auto" e "Suono" stanno ai lati del manico */}
+        {/* Un riquadro solo, perché "Auto" e "Avviso" stanno ai lati del manico */}
         <div className="strumento">
           <Paletta
             strumento={preferenze.strumento}
@@ -121,7 +139,8 @@ function App() {
             // Senza suono nessuna corda va colorata, nemmeno quella scelta a mano
             attuale={hz === null ? null : cordaAttuale}
             accordata={accordata}
-            onScegli={setCordaScelta}
+            suonata={notaCorda.corda}
+            onTocca={toccaCorda}
           />
           <Comandi
             cromatica={cromatica}
@@ -142,7 +161,7 @@ function App() {
         <button
           type="button"
           className={stato === 'fermo' ? 'avvia' : 'avvia acceso'}
-          onClick={stato === 'fermo' ? avvia : () => ferma()}
+          onClick={stato === 'fermo' ? avviaAccordatore : () => ferma()}
           disabled={generatore.analyser !== null}
         >
           {TESTO_PULSANTE[stato]}
