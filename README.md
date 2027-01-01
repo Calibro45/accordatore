@@ -12,11 +12,10 @@ Accordatore cromatico per chitarra e basso che gira nel browser, pensato per l'i
 - **Web Audio API** per leggere il suono del microfono
 - **pitchy** per ricavare la frequenza dal suono
 - **Vite** per lo sviluppo e la build
+- **vite-plugin-pwa** per installare l'app e usarla senza rete
 - **Vitest** per i test
 - **oxlint** per il controllo del codice
 - **GitHub Actions** e **GitHub Pages** per controlli e pubblicazione automatici
-
-In arrivo: installazione come PWA e uso offline.
 
 ## Come si usa
 
@@ -29,6 +28,20 @@ In arrivo: installazione come PWA e uso offline.
 7. Con il basso tieni il telefono vicino all'amplificatore, a 20-30 cm: più lontano, in certi punti della stanza le note gravi quasi spariscono e "Auto" può indicare la corda sbagliata. Se succede, avvicinati oppure tocca la chiavetta della corda.
 8. Per accordare liberamente scegli "Cromatica": l'app segue la nota più vicina a quella che suoni, senza corde né trasposizione. Guarda anche il nome della nota: una corda molto scordata viene guidata verso una nota diversa da quella che vuoi. Con lo strumento "Basso" si può accordare così anche il SI grave di un basso a 5 corde.
 9. Se cambi app o arriva una telefonata, l'accordatore va in pausa e il microfono si spegne. Per riprendere premi "Avvia".
+
+## Installare l'app sul telefono
+
+Non passa da nessuno store: si aggiunge alla schermata Home dal browser. Poi si apre a tutto schermo e funziona anche senza rete.
+
+**iPhone**, con Safari:
+
+1. Apri https://calibro45.github.io/tuneiq/
+2. Tocca Condividi, poi "Aggiungi alla schermata Home" e "Aggiungi".
+3. Apri TuneIQ dalla nuova icona, la prima volta con la rete attiva. Premendo "Avvia" consenti il microfono.
+
+**Android**, con Chrome: apri lo stesso indirizzo, poi dal menu con i tre puntini scegli "Aggiungi a schermata Home" o "Installa app". Su Android l'app non è ancora stata provata.
+
+Le versioni nuove si scaricano da sole e si vedono dopo aver chiuso e riaperto l'app. Per rimuoverla basta eliminare l'icona.
 
 ## Aggiungere un'accordatura
 
@@ -57,6 +70,9 @@ Per vedere i dati tecnici del microfono (frequenza, filtri applicati e volume) b
 | File | Contenuto |
 |---|---|
 | `index.html` | La pagina che ospita l'app |
+| `manifest.js` | Nome, icona e colori dell'app installata |
+| `vite.config.js` | La configurazione della build e dell'uso senza rete |
+| `public/` | Le icone |
 | `src/main.jsx` | Il punto di partenza di React |
 | `src/App.jsx` | Il componente principale |
 | `src/index.css` | Lo stile |
